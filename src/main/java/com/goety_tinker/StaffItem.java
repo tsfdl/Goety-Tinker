@@ -37,6 +37,11 @@ public final class StaffItem extends ModifiableItem implements IWand {
         super(new Properties().stacksTo(1), DEFINITION, 1);
     }
 
+    @Override
+    public void initializeClient(java.util.function.Consumer<net.minecraftforge.client.extensions.common.IClientItemExtensions> consumer) {
+        consumer.accept(StaffClientModels.staffExtension());
+    }
+
     private static DarkWand wand() {
         return (DarkWand) ModItems.DARK_WAND.get();
     }

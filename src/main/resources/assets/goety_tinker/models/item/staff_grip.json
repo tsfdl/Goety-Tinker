@@ -1,0 +1,157 @@
+{
+  "textures": {
+    "particle": "goety_tinker:item/staff_rework/grip_mask"
+  },
+  "elements": [
+    {
+      "name": "grip_wrap",
+      "from": [
+        7.5,
+        12,
+        7.5
+      ],
+      "to": [
+        8.5,
+        18,
+        8.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.0,
+            0.0,
+            1.0,
+            6.0
+          ],
+          "texture": "#particle",
+          "tintindex": 2
+        },
+        "east": {
+          "uv": [
+            1.0,
+            0.0,
+            2.0,
+            6.0
+          ],
+          "texture": "#particle",
+          "tintindex": 2
+        },
+        "south": {
+          "uv": [
+            2.0,
+            0.0,
+            3.0,
+            6.0
+          ],
+          "texture": "#particle",
+          "tintindex": 2
+        },
+        "west": {
+          "uv": [
+            3.0,
+            0.0,
+            4.0,
+            6.0
+          ],
+          "texture": "#particle",
+          "tintindex": 2
+        },
+        "up": {
+          "uv": [
+            4.0,
+            0.0,
+            5.0,
+            1.0
+          ],
+          "texture": "#particle",
+          "tintindex": 2
+        },
+        "down": {
+          "uv": [
+            4.0,
+            1.0,
+            5.0,
+            2.0
+          ],
+          "texture": "#particle",
+          "tintindex": 2
+        }
+      }
+    }
+  ],
+  "transform": {
+    "origin": "corner",
+    "translation": [-0.015625, -0.125, -0.015625]
+  },
+  "display": {
+    "thirdperson_righthand": {
+      "translation": [
+        0,
+        -7,
+        1
+      ]
+    },
+    "thirdperson_lefthand": {
+      "translation": [
+        0,
+        -7,
+        1
+      ]
+    },
+    "firstperson_righthand": {
+      "translation": [
+        0,
+        -7,
+        0
+      ]
+    },
+    "firstperson_lefthand": {
+      "translation": [
+        0,
+        -7,
+        0
+      ]
+    },
+    "ground": {
+      "scale": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    },
+    "gui": {
+      "rotation": [
+        0,
+        -45,
+        -45
+      ],
+      "translation": [
+        -2.5,
+        -3.5,
+        0
+      ],
+      "scale": [
+        0.7,
+        0.7,
+        0.7
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        0,
+        -180,
+        -45
+      ],
+      "translation": [
+        3.5,
+        -4,
+        1
+      ],
+      "scale": [
+        0.75,
+        0.75,
+        0.75
+      ]
+    }
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "loader": "forge:composite",
+  "textures": {
+    "particle": "goety_tinker:item/staff_rework/core_mask"
+  },
+  "children": {
+    "base": {
+      "parent": "goety_tinker:item/staff_core_seat"
+    },
+    "core_model": {
+      "parent": "goety_tinker:item/staff_core_head"
+    },
+    "core_model/goety_tinker:melon": {
+      "parent": "minecraft:block/melon",
+      "transform": {"origin": "corner", "translation": [0.375, 1.5625, 0.375], "scale": [0.25, 0.25, 0.25]}
+    },
+    "core_model/goety_tinker:pumpkin": {
+      "parent": "minecraft:block/pumpkin",
+      "transform": {"origin": "corner", "translation": [0.375, 1.5625, 0.375], "scale": [0.25, 0.25, 0.25]}
+    },
+    "core_item/goety_tinker:nether_star": {
+      "parent": "goety_tinker:item/staff_core_item"
+    }
+  },
+  "transform": {
+    "origin": "corner",
+    "translation": [
+      0,
+      -1.1875,
+      0
+    ]
+  },
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        45,
+        0
+      ],
+      "scale": [
+        2.0,
+        2.0,
+        2.0
+      ]
+    },
+    "ground": {
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "fixed": {
+      "scale": [
+        1.5,
+        1.5,
+        1.5
+      ]
+    },
+    "thirdperson_righthand": {
+      "rotation": [
+        75,
+        45,
+        0
+      ],
+      "translation": [
+        0,
+        2.5,
+        0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        0,
+        45,
+        0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        0,
+        225,
+        0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    }
+  }
+}

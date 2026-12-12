@@ -6,6 +6,7 @@ import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraftforge.registries.RegistryObject;
 import slimeknights.tconstruct.library.tools.part.ToolPartItem;
 
 @Mod(GoetyTinker.ID)
@@ -13,11 +14,20 @@ public final class GoetyTinker {
     public static final String ID = "goety_tinker";
     private static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, ID);
 
+    static final RegistryObject<StaffItem> STAFF = ITEMS.register("staff", StaffItem::new);
+    static final RegistryObject<ToolPartItem> STAFF_CORE =
+            ITEMS.register("staff_core", () -> new ToolPartItem(new Item.Properties(), StaffMaterials.Core.TYPE.getId()) {
+                @Override
+                public void initializeClient(java.util.function.Consumer<net.minecraftforge.client.extensions.common.IClientItemExtensions> consumer) {
+                    consumer.accept(StaffClientModels.coreExtension());
+                }
+            });
+    static final RegistryObject<ToolPartItem> STAFF_SHAFT =
+            ITEMS.register("staff_shaft", () -> new ToolPartItem(new Item.Properties(), StaffMaterials.Shaft.TYPE.getId()));
+    static final RegistryObject<ToolPartItem> STAFF_GRIP =
+            ITEMS.register("staff_grip", () -> new ToolPartItem(new Item.Properties(), StaffMaterials.Grip.TYPE.getId()));
+
     static {
-        ITEMS.register("staff", StaffItem::new);
-        ITEMS.register("staff_core", () -> new ToolPartItem(new Item.Properties(), StaffMaterials.Core.TYPE.getId()));
-        ITEMS.register("staff_shaft", () -> new ToolPartItem(new Item.Properties(), StaffMaterials.Shaft.TYPE.getId()));
-        ITEMS.register("staff_grip", () -> new ToolPartItem(new Item.Properties(), StaffMaterials.Grip.TYPE.getId()));
         ITEMS.register("staff_core_base", () -> new Item(new Item.Properties()));
     }
 
