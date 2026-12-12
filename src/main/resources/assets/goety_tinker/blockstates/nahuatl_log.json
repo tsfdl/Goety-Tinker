@@ -1,7 +1,0 @@
-{
-  "variants": {
-    "axis=y": { "model": "goety_tinker:block/nahuatl_log" },
-    "axis=z": { "model": "goety_tinker:block/nahuatl_log", "x": 90 },
-    "axis=x": { "model": "goety_tinker:block/nahuatl_log", "x": 90, "y": 90 }
-  }
-}

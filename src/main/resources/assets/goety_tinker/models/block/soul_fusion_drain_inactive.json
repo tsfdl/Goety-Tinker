@@ -1,8 +1,0 @@
-{
-  "parent": "tconstruct:block/template/io",
-  "textures": {
-    "drain": "goety_tinker:block/soul_fusion_io_drain_front_inactive",
-    "bricks": "goety_tinker:block/soul_fusion_bricks",
-    "back": "goety_tinker:block/soul_fusion_io_back"
-  }
-}

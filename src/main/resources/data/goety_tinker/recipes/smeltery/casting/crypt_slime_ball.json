@@ -1,6 +1,0 @@
-{
-  "type": "tconstruct:casting_table",
-  "cooling_time": 48,
-  "fluid": { "amount": 250, "tag": "goety_tinker:crypt_slime" },
-  "result": "goety_tinker:crypt_slime_ball"
-}

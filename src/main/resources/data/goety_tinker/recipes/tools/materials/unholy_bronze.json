@@ -1,9 +1,0 @@
-{
-  "type": "tconstruct:material",
-  "ingredient": {
-    "item": "goety_tinker:unholy_bronze_ingot"
-  },
-  "material": "goety_tinker:unholy_bronze",
-  "needed": 1,
-  "value": 1
-}

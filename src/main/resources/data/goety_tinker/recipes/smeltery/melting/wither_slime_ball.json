@@ -1,7 +1,0 @@
-{
-  "type": "tconstruct:melting",
-  "ingredient": { "tag": "forge:slimeball/wither" },
-  "result": { "amount": 250, "fluid": "goety_tinker:wither_slime" },
-  "temperature": 10,
-  "time": 29
-}

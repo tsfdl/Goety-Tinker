@@ -1,9 +1,0 @@
-{
-  "variants": {
-    "facing=down": { "model": "goety_tinker:block/soul_fusion_faucet_down" },
-    "facing=north": { "model": "goety_tinker:block/soul_fusion_faucet" },
-    "facing=east": { "model": "goety_tinker:block/soul_fusion_faucet", "y": 90 },
-    "facing=south": { "model": "goety_tinker:block/soul_fusion_faucet", "y": 180 },
-    "facing=west": { "model": "goety_tinker:block/soul_fusion_faucet", "y": 270 }
-  }
-}

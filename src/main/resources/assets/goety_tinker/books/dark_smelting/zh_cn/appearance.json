@@ -1,9 +1,0 @@
-{
-  "coverTexture": "goety_tinker:textures/book/puny_smelting_zh_cn_cover.png",
-  "bookTexture": "goety_tinker:textures/book/puny_smelting_pages.png",
-  "drawSectionListText": true,
-  "coverColor": -1,
-  "slotColor": 15264749,
-  "largePageTitles": true,
-  "centerPageTitles": true
-}

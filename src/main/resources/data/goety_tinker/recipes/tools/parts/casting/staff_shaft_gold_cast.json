@@ -1,8 +1,0 @@
-{
-  "type": "tconstruct:table_casting_material",
-  "cast": {
-    "tag": "tconstruct:casts/multi_use/staff_shaft"
-  },
-  "item_cost": 1,
-  "result": "goety_tinker:staff_shaft"
-}

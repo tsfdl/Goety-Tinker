@@ -1,9 +1,0 @@
-{
-  "type": "tconstruct:material",
-  "ingredient": {
-    "item": "goety:wind_core"
-  },
-  "material": "goety_tinker:wind_core",
-  "needed": 1,
-  "value": 1
-}

@@ -1,9 +1,0 @@
-{
-  "type": "tconstruct:material",
-  "ingredient": {
-    "item": "goety:heart_of_the_night"
-  },
-  "material": "goety_tinker:heart_of_the_night",
-  "needed": 1,
-  "value": 1
-}

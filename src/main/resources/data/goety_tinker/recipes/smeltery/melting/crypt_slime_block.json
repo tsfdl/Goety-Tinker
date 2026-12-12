@@ -1,7 +1,0 @@
-{
-  "type": "tconstruct:melting",
-  "ingredient": { "item": "goety_tinker:crypt_slime_block" },
-  "result": { "amount": 2250, "fluid": "goety_tinker:crypt_slime" },
-  "temperature": 10,
-  "time": 86
-}

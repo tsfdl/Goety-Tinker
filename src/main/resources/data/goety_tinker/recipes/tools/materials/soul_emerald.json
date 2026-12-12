@@ -1,9 +1,0 @@
-{
-  "type": "tconstruct:material",
-  "ingredient": {
-    "item": "goety:soul_emerald"
-  },
-  "material": "goety_tinker:soul_emerald",
-  "needed": 1,
-  "value": 1
-}

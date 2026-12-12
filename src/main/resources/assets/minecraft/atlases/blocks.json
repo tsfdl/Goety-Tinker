@@ -1,9 +1,0 @@
-{
-  "sources": [
-    {
-      "type": "minecraft:single",
-      "resource": "tconstruct:item/tool/parts/repair_kit_tconstruct_iron",
-      "sprite": "tconstruct:item/tool/parts/repair_kit_goety_tinker_repair_kit_metal"
-    }
-  ]
-}

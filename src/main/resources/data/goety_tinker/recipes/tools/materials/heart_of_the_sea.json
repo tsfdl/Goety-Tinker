@@ -1,9 +1,0 @@
-{
-  "type": "tconstruct:material",
-  "ingredient": {
-    "item": "minecraft:heart_of_the_sea"
-  },
-  "material": "goety_tinker:heart_of_the_sea",
-  "needed": 1,
-  "value": 1
-}

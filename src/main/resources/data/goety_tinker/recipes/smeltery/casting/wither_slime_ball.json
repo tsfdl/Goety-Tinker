@@ -1,6 +1,0 @@
-{
-  "type": "tconstruct:casting_table",
-  "cooling_time": 48,
-  "fluid": { "amount": 250, "tag": "goety_tinker:wither_slime" },
-  "result": "goety_tinker:wither_slime_ball"
-}

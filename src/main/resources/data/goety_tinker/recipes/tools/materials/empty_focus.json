@@ -1,9 +1,0 @@
-{
-  "type": "tconstruct:material",
-  "ingredient": {
-    "item": "goety:empty_focus"
-  },
-  "material": "goety_tinker:empty_focus",
-  "needed": 1,
-  "value": 1
-}

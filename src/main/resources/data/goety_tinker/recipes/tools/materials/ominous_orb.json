@@ -1,9 +1,0 @@
-{
-  "type": "tconstruct:material",
-  "ingredient": {
-    "item": "goety:ominous_orb"
-  },
-  "material": "goety_tinker:ominous_orb",
-  "needed": 1,
-  "value": 1
-}

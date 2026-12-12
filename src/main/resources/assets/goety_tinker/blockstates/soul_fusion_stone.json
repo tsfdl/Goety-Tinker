@@ -1,6 +1,0 @@
-{
-  "variants": {
-    "in_structure=false": { "model": "goety_tinker:block/soul_fusion_stone" },
-    "in_structure=true": { "model": "goety_tinker:block/soul_fusion_stone" }
-  }
-}

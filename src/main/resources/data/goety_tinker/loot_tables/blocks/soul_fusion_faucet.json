@@ -1,8 +1,0 @@
-{
-  "type": "minecraft:block",
-  "pools": [{
-    "rolls": 1,
-    "entries": [{ "type": "minecraft:item", "name": "goety_tinker:soul_fusion_faucet" }],
-    "conditions": [{ "condition": "minecraft:survives_explosion" }]
-  }]
-}
