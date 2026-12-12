@@ -1,0 +1,50 @@
+{
+  "default": [],
+  "perStat": {
+    "tconstruct:head": [
+      { "level": 1, "name": "goety_tinker:pillage" }
+    ],
+    "tconstruct:handle": [
+      { "level": 1, "name": "goety_tinker:pillage" }
+    ],
+    "tconstruct:binding": [
+      { "level": 1, "name": "goety_tinker:pillage" }
+    ],
+    "tconstruct:limb": [
+      { "level": 1, "name": "goety_tinker:pillage" }
+    ],
+    "tconstruct:grip": [
+      { "level": 1, "name": "goety_tinker:pillage" }
+    ],
+    "goety_tinker:staff_core": [
+      {
+        "level": 1,
+        "name": "goety_tinker:ill"
+      }
+    ],
+    "goety_tinker:staff_shaft": [
+      {
+        "level": 1,
+        "name": "goety_tinker:ill_omen"
+      }
+    ],
+    "tconstruct:plating_helmet": [
+      { "level": 1, "name": "goety_tinker:illager_disguise" }
+    ],
+    "tconstruct:plating_chestplate": [
+      { "level": 1, "name": "goety_tinker:illager_disguise" }
+    ],
+    "tconstruct:plating_leggings": [
+      { "level": 1, "name": "goety_tinker:illager_disguise" }
+    ],
+    "tconstruct:plating_boots": [
+      { "level": 1, "name": "goety_tinker:illager_disguise" }
+    ],
+    "tconstruct:maille": [
+      { "level": 1, "name": "goety_tinker:illager_disguise" }
+    ],
+    "tconstruct:plating_shield": [
+      { "level": 1, "name": "goety_tinker:illager_disguise" }
+    ]
+  }
+}

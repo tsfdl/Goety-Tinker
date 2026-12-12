@@ -1,0 +1,14 @@
+{
+  "default": [],
+  "perStat": {
+    "goety_tinker:staff_grip": [
+      { "level": 1, "name": "goety_tinker:ill_hex" }
+    ],
+    "tconstruct:binding": [
+      { "level": 1, "name": "goety_tinker:black_veil" }
+    ],
+    "tconstruct:bowstring": [
+      { "level": 1, "name": "goety_tinker:black_veil" }
+    ]
+  }
+}

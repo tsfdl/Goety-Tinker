@@ -1,0 +1,117 @@
+plugins {
+    id 'net.minecraftforge.gradle' version '[6.0,6.2)'
+}
+
+version = mod_version
+group = mod_group_id
+base { archivesName = mod_id }
+java.toolchain.languageVersion = JavaLanguageVersion.of(17)
+
+minecraft {
+    mappings channel: mapping_channel, version: mapping_version
+    copyIdeResources = true
+    runs {
+        configureEach {
+            workingDirectory project.file('run')
+            mods {
+                "${mod_id}" { source sourceSets.main }
+            }
+        }
+        client {}
+        server { args '--nogui' }
+        data {
+            workingDirectory project.file('run-data')
+            args '--mod', mod_id, '--all', '--output', file('src/generated/resources'), '--existing', file('src/main/resources')
+        }
+    }
+}
+
+repositories {
+    maven {
+        url = 'https://api.modrinth.com/maven'
+        content { includeGroup 'maven.modrinth' }
+    }
+    flatDir { dirs 'libs' }
+}
+
+dependencies {
+    minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
+    implementation fg.deobf("maven.modrinth:rxIIYO6c:${tconstruct_version_id}")
+    implementation fg.deobf("maven.modrinth:Cg6Uc79H:${mantle_version_id}")
+    implementation fg.deobf("local.goety:goety:${goety_version}")
+    runtimeOnly fg.deobf("maven.modrinth:vvuO3ImH:${curios_version_id}")
+    runtimeOnly fg.deobf("maven.modrinth:nU0bVIaL:${patchouli_version_id}")
+}
+
+tasks.named('processResources', ProcessResources).configure {
+    def metadata = [
+        minecraft_version_range: minecraft_version_range, forge_version_range: forge_version_range,
+        loader_version_range: loader_version_range, mod_id: mod_id, mod_name: mod_name,
+        mod_license: mod_license, mod_version: mod_version, mod_authors: mod_authors,
+        mod_description: mod_description, goety_version: goety_version
+    ]
+    inputs.properties metadata
+    filteringCharset = 'UTF-8'
+    filesMatching(['META-INF/mods.toml', 'pack.mcmeta']) { expand metadata }
+}
+
+sourceSets {
+    factionBootstrap
+}
+
+repositories {
+    maven { url = 'https://maven.minecraftforge.net' }
+    mavenCentral()
+}
+
+dependencies {
+    factionBootstrapCompileOnly('cpw.mods:modlauncher:10.0.9') { transitive = false }
+    factionBootstrapCompileOnly('cpw.mods:securejarhandler:2.1.10') { transitive = false }
+    factionBootstrapCompileOnly('net.minecraftforge:forgespi:7.0.1') { transitive = false }
+    factionBootstrapCompileOnly("net.minecraftforge:fmlloader:${minecraft_version}-${forge_version}") { transitive = false }
+    factionBootstrapCompileOnly 'org.ow2.asm:asm-analysis:9.8'
+}
+
+// Forge excludes early service JARs from ordinary mod discovery. The locator mounts
+// the reobfuscated game JAR from inside the distribution artifact.
+def gameJar = tasks.named('jar', Jar) {
+    archiveClassifier = 'game'
+    destinationDirectory = layout.buildDirectory.dir('game-mod')
+    from('LICENSE.txt')
+    finalizedBy 'reobfJar'
+}
+
+def bootstrapJar = tasks.register('factionBootstrapJar', Jar) {
+    archiveClassifier = 'bootstrap'
+    destinationDirectory = layout.buildDirectory.dir('faction-bootstrap')
+    from(sourceSets.factionBootstrap.output)
+    manifest { attributes('Automatic-Module-Name': 'goety.tinker.bootstrap') }
+}
+
+def distribution = tasks.register('distributionJar', Jar) {
+    dependsOn 'reobfJar'
+    from(sourceSets.factionBootstrap.output)
+    from('LICENSE.txt')
+    manifest { attributes('Automatic-Module-Name': 'goety.tinker.bootstrap') }
+    into('META-INF/goety-tinker') {
+        from(gameJar.flatMap { it.archiveFile })
+        rename { 'game-mod.jar' }
+    }
+}
+
+tasks.named('assemble') { dependsOn distribution }
+
+// Userdev already contributes the game mod as loose sources. Install just the
+// early service for Gradle's launch tasks, with one stable filename across builds.
+['Client': 'run', 'Server': 'run', 'Data': 'run-data'].each { launch, directory ->
+    def stageService = tasks.register("stage${launch}FactionBootstrap", Copy) {
+        from(bootstrapJar.flatMap { it.archiveFile })
+        into(layout.projectDirectory.dir("${directory}/mods"))
+        rename { 'goety-tinker-faction-bootstrap.jar' }
+    }
+    tasks.matching { it.name == "run${launch}".toString() }.configureEach {
+        dependsOn stageService
+    }
+}
+
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }

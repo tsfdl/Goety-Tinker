@@ -1,0 +1,9 @@
+{
+  "default": [],
+  "perStat": {
+    "goety_tinker:staff_core": [
+      { "level": 1, "name": "goety_tinker:necromancy" },
+      { "level": 1, "name": "goety_tinker:burned_one" }
+    ]
+  }
+}

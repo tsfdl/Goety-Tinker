@@ -1,0 +1,14 @@
+{
+  "default": [],
+  "perStat": {
+    "goety_tinker:staff_grip": [
+      { "level": 1, "name": "goety_tinker:arcane_mystery" }
+    ],
+    "tconstruct:binding": [
+      { "level": 1, "name": "goety_tinker:cursed" }
+    ],
+    "tconstruct:bowstring": [
+      { "level": 1, "name": "goety_tinker:cursed" }
+    ]
+  }
+}

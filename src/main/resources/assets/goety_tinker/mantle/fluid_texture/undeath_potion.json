@@ -1,0 +1,13 @@
+{
+  "camera": "goety_tinker:fluid/blood/camera",
+  "camera_opacity": 0.1,
+  "color": "FF1D203B",
+  "flowing": "goety_tinker:fluid/blood/flowing",
+  "fog": {
+    "calculate_color": true,
+    "end": 24.0,
+    "shape": "sphere",
+    "start": -8.0
+  },
+  "still": "goety_tinker:fluid/blood/still"
+}

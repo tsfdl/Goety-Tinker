@@ -1,0 +1,19 @@
+{
+  "default": [],
+  "perStat": {
+    "goety_tinker:staff_core": [
+      {
+        "level": 1,
+        "name": "goety_tinker:nether"
+      },
+      {
+        "level": 1,
+        "name": "goety_tinker:necromancy"
+      },
+      {
+        "level": 1,
+        "name": "goety_tinker:wither"
+      }
+    ]
+  }
+}

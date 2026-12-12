@@ -1,0 +1,16 @@
+{
+  "perStat": {
+    "goety_tinker:staff_core": [
+      {
+        "level": 1,
+        "name": "goety_tinker:storm"
+      }
+    ],
+    "goety_tinker:staff_shaft": [
+      {
+        "level": 1,
+        "name": "goety_tinker:conduit"
+      }
+    ]
+  }
+}
