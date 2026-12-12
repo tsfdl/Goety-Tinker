@@ -44,5 +44,6 @@ public final class GoetyTinker {
         ITEMS.register(bus);
         StaffMaterials.register(bus);
         ModFluids.register(bus);
+        StaffCoreRituals.register(bus);
     }
 }
