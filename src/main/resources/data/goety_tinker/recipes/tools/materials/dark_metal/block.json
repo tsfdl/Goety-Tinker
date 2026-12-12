@@ -1,0 +1,13 @@
+{
+  "type": "tconstruct:material",
+  "ingredient": {
+    "item": "goety:dark_metal_block"
+  },
+  "leftover": {
+    "count": 1,
+    "item": "goety:dark_ingot"
+  },
+  "material": "goety_tinker:dark_metal",
+  "needed": 1,
+  "value": 9
+}

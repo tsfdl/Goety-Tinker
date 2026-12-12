@@ -1,0 +1,22 @@
+{
+  "type": "tconstruct:alloy",
+  "inputs": [
+    {
+      "amount": 90,
+      "tag": "forge:molten_netherite"
+    },
+    {
+      "amount": 750,
+      "tag": "forge:unholy_blood"
+    },
+    {
+      "amount": 270,
+      "tag": "forge:molten_copper"
+    }
+  ],
+  "result": {
+    "amount": 270,
+    "tag": "forge:molten_unholy_bronze"
+  },
+  "temperature": 1500
+}

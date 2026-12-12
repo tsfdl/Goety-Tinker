@@ -1,0 +1,10 @@
+{
+  "perStat": {
+    "tconstruct:ammo": [
+      {
+        "name": "goety_tinker:web_shot",
+        "level": 1
+      }
+    ]
+  }
+}

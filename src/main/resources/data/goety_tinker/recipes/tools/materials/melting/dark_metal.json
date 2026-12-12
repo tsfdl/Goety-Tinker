@@ -1,0 +1,9 @@
+{
+  "type": "tconstruct:material_melting",
+  "input": "goety_tinker:dark_metal",
+  "result": {
+    "amount": 90,
+    "tag": "forge:molten_dark_metal"
+  },
+  "temperature": 1200
+}

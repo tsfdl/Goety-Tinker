@@ -1,0 +1,28 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:diamond",
+    "minecraft:amethyst_shard",
+    "minecraft:melon",
+    "goety:hunger_core",
+    "goety:overgrown_roots",
+    "minecraft:pumpkin",
+    "minecraft:skeleton_skull",
+    "minecraft:wither_skeleton_skull",
+    "minecraft:netherite_ingot",
+    "minecraft:nether_star",
+    "minecraft:end_crystal",
+    "goety_tinker:unholy_bronze_ingot",
+    "goety:jade",
+    "goety:wind_core",
+    "goety:soul_ruby",
+    "goety:ominous_orb",
+    "goety:pale_steel_ingot",
+    "goety:void_echo",
+    "goety:void_shard",
+    "minecraft:heart_of_the_sea",
+    "goety:freezing_lamp",
+    "minecraft:copper_ingot",
+    "goety_tinker:gale_gold_ingot"
+  ]
+}

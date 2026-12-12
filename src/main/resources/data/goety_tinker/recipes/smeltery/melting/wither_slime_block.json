@@ -1,0 +1,7 @@
+{
+  "type": "tconstruct:melting",
+  "ingredient": { "item": "goety_tinker:wither_slime_block" },
+  "result": { "amount": 2250, "fluid": "goety_tinker:wither_slime" },
+  "temperature": 10,
+  "time": 86
+}

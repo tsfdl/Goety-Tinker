@@ -1,0 +1,9 @@
+{
+  "default": [],
+  "perStat": {
+    "goety_tinker:staff_core": [
+      {"level": 1, "name": "goety_tinker:void"},
+      {"level": 1, "name": "goety_tinker:dangerous_crystal"}
+    ]
+  }
+}

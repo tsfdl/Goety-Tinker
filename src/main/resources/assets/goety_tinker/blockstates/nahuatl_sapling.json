@@ -1,0 +1,6 @@
+{
+  "variants": {
+    "stage=0": { "model": "goety_tinker:block/nahuatl_sapling" },
+    "stage=1": { "model": "goety_tinker:block/nahuatl_sapling" }
+  }
+}

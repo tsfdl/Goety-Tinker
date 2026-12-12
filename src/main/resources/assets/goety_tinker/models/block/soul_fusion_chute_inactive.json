@@ -1,0 +1,9 @@
+{
+  "parent": "tconstruct:block/template/chute",
+  "textures": {
+    "top": "goety_tinker:block/soul_fusion_io_chute_top_inactive",
+    "back": "goety_tinker:block/soul_fusion_io_back",
+    "bricks": "goety_tinker:block/soul_fusion_bricks",
+    "side": "goety_tinker:block/soul_fusion_io_chute_side_inactive"
+  }
+}

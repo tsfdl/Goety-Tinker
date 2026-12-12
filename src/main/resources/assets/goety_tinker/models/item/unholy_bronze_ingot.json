@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "loader": "goety_tinker:unholy_bronze_ingot",
+  "textures": {
+    "layer0": "goety_tinker:item/unholy_bronze_ingot"
+  }
+}

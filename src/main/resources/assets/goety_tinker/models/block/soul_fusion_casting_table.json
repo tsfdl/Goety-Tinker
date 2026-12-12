@@ -1,0 +1,556 @@
+{
+  "ambientocclusion": true,
+  "textures": {
+    "soul_fusion_casting_table_side": "goety_tinker:block/soul_fusion_casting_table_side",
+    "soul_fusion_casting_table_bottom": "goety_tinker:block/soul_fusion_casting_table_bottom",
+    "soul_fusion_casting_table_top": "goety_tinker:block/soul_fusion_casting_table_top",
+    "particle": "goety_tinker:block/soul_fusion_casting_table_side"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        10,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            6
+          ],
+          "cullface": "north",
+          "texture": "#soul_fusion_casting_table_side"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            6
+          ],
+          "cullface": "east",
+          "texture": "#soul_fusion_casting_table_side"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            6
+          ],
+          "cullface": "south",
+          "texture": "#soul_fusion_casting_table_side"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            6
+          ],
+          "cullface": "west",
+          "texture": "#soul_fusion_casting_table_side"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#soul_fusion_casting_table_bottom"
+        }
+      }
+    },
+    {
+      "from": [
+        15,
+        16,
+        15
+      ],
+      "to": [
+        1,
+        15,
+        1
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            15,
+            1,
+            1,
+            0
+          ],
+          "cullface": "up",
+          "texture": "#soul_fusion_casting_table_side"
+        },
+        "east": {
+          "uv": [
+            15,
+            1,
+            1,
+            0
+          ],
+          "cullface": "up",
+          "texture": "#soul_fusion_casting_table_side"
+        },
+        "south": {
+          "uv": [
+            15,
+            1,
+            1,
+            0
+          ],
+          "cullface": "up",
+          "texture": "#soul_fusion_casting_table_side"
+        },
+        "west": {
+          "uv": [
+            15,
+            1,
+            1,
+            0
+          ],
+          "cullface": "up",
+          "texture": "#soul_fusion_casting_table_side"
+        },
+        "up": {
+          "uv": [
+            15,
+            15,
+            1,
+            1
+          ],
+          "cullface": "up",
+          "texture": "#soul_fusion_casting_table_top"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        4,
+        10,
+        4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12,
+            6,
+            16,
+            16
+          ],
+          "cullface": "north",
+          "texture": "#soul_fusion_casting_table_side"
+        },
+        "east": {
+          "uv": [
+            12,
+            6,
+            16,
+            16
+          ],
+          "texture": "#soul_fusion_casting_table_side"
+        },
+        "south": {
+          "uv": [
+            0,
+            6,
+            4,
+            16
+          ],
+          "texture": "#soul_fusion_casting_table_side"
+        },
+        "west": {
+          "uv": [
+            0,
+            6,
+            4,
+            16
+          ],
+          "cullface": "west",
+          "texture": "#soul_fusion_casting_table_side"
+        },
+        "down": {
+          "uv": [
+            0,
+            12,
+            4,
+            16
+          ],
+          "cullface": "down",
+          "texture": "#soul_fusion_casting_table_bottom"
+        }
+      }
+    },
+    {
+      "from": [
+        12,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        10,
+        4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            6,
+            4,
+            16
+          ],
+          "cullface": "north",
+          "texture": "#soul_fusion_casting_table_side"
+        },
+        "east": {
+          "uv": [
+            12,
+            6,
+            16,
+            16
+          ],
+          "cullface": "east",
+          "texture": "#soul_fusion_casting_table_side"
+        },
+        "south": {
+          "uv": [
+            12,
+            6,
+            16,
+            16
+          ],
+          "texture": "#soul_fusion_casting_table_side"
+        },
+        "west": {
+          "uv": [
+            0,
+            6,
+            4,
+            16
+          ],
+          "texture": "#soul_fusion_casting_table_side"
+        },
+        "down": {
+          "uv": [
+            12,
+            12,
+            16,
+            16
+          ],
+          "cullface": "down",
+          "texture": "#soul_fusion_casting_table_bottom"
+        }
+      }
+    },
+    {
+      "from": [
+        12,
+        0,
+        12
+      ],
+      "to": [
+        16,
+        10,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            6,
+            4,
+            16
+          ],
+          "texture": "#soul_fusion_casting_table_side"
+        },
+        "east": {
+          "uv": [
+            0,
+            6,
+            4,
+            16
+          ],
+          "cullface": "east",
+          "texture": "#soul_fusion_casting_table_side"
+        },
+        "south": {
+          "uv": [
+            12,
+            6,
+            16,
+            16
+          ],
+          "cullface": "south",
+          "texture": "#soul_fusion_casting_table_side"
+        },
+        "west": {
+          "uv": [
+            12,
+            6,
+            16,
+            16
+          ],
+          "texture": "#soul_fusion_casting_table_side"
+        },
+        "down": {
+          "uv": [
+            12,
+            0,
+            16,
+            4
+          ],
+          "cullface": "down",
+          "texture": "#soul_fusion_casting_table_bottom"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        0,
+        12
+      ],
+      "to": [
+        4,
+        10,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12,
+            6,
+            16,
+            16
+          ],
+          "texture": "#soul_fusion_casting_table_side"
+        },
+        "east": {
+          "uv": [
+            0,
+            6,
+            4,
+            16
+          ],
+          "texture": "#soul_fusion_casting_table_side"
+        },
+        "south": {
+          "uv": [
+            0,
+            6,
+            4,
+            16
+          ],
+          "cullface": "south",
+          "texture": "#soul_fusion_casting_table_side"
+        },
+        "west": {
+          "uv": [
+            12,
+            6,
+            16,
+            16
+          ],
+          "cullface": "west",
+          "texture": "#soul_fusion_casting_table_side"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            4,
+            4
+          ],
+          "cullface": "down",
+          "texture": "#soul_fusion_casting_table_bottom"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        16,
+        0
+      ],
+      "to": [
+        1,
+        16,
+        16
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            0,
+            1,
+            16
+          ],
+          "cullface": "up",
+          "texture": "#soul_fusion_casting_table_top"
+        }
+      }
+    },
+    {
+      "from": [
+        15,
+        16,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            15,
+            0,
+            16,
+            16
+          ],
+          "cullface": "up",
+          "texture": "#soul_fusion_casting_table_top"
+        }
+      }
+    },
+    {
+      "from": [
+        1,
+        16,
+        0
+      ],
+      "to": [
+        15,
+        16,
+        1
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            1,
+            0,
+            15,
+            1
+          ],
+          "cullface": "up",
+          "texture": "#soul_fusion_casting_table_top"
+        }
+      }
+    },
+    {
+      "from": [
+        1,
+        16,
+        15
+      ],
+      "to": [
+        15,
+        16,
+        16
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            1,
+            15,
+            15,
+            16
+          ],
+          "cullface": "up",
+          "texture": "#soul_fusion_casting_table_top"
+        }
+      }
+    }
+  ],
+  "display": {
+    "thirdperson_righthand": {
+      "rotation": [
+        75,
+        45,
+        0
+      ],
+      "translation": [
+        0,
+        2.5,
+        0
+      ],
+      "scale": [
+        0.375,
+        0.375,
+        0.375
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        0,
+        45,
+        0
+      ],
+      "scale": [
+        0.4,
+        0.4,
+        0.4
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        0,
+        -135,
+        0
+      ],
+      "scale": [
+        0.4,
+        0.4,
+        0.4
+      ]
+    },
+    "ground": {
+      "translation": [
+        0,
+        3,
+        0
+      ],
+      "scale": [
+        0.25,
+        0.25,
+        0.25
+      ]
+    },
+    "gui": {
+      "rotation": [
+        30,
+        -135,
+        0
+      ],
+      "scale": [
+        0.625,
+        0.625,
+        0.625
+      ]
+    },
+    "fixed": {
+      "scale": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    }
+  }
+}

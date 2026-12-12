@@ -1,0 +1,12 @@
+{
+  "entity_effects": [
+    {
+      "type": "goety_tinker:ominous_empower",
+      "time": 60
+    }
+  ],
+  "fluid": {
+    "amount": 25,
+    "tag": "forge:molten_ominous_orb"
+  }
+}

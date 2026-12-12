@@ -1,0 +1,9 @@
+{
+  "type": "tconstruct:material",
+  "ingredient": {
+    "item": "goety:magic_fabric"
+  },
+  "material": "goety_tinker:magic_fabric",
+  "needed": 1,
+  "value": 1
+}

@@ -1,0 +1,393 @@
+{
+  "loader": "forge:composite",
+  "textures": {
+    "particle": "goety_tinker:item/staff_rework/core_mask"
+  },
+  "children": {
+    "body": {
+      "textures": {
+        "particle": "goety_tinker:item/staff_rework/shaft_long_mask",
+        "shaft_long": "goety_tinker:item/staff_rework/shaft_long_mask",
+        "grip_wrap": "goety_tinker:item/staff_rework/grip_mask",
+        "shaft_short": "goety_tinker:item/staff_rework/shaft_short_mask",
+        "core_sleeve": "goety_tinker:item/staff_rework/core_sleeve"
+      },
+      "elements": [
+        {
+          "name": "shaft_long",
+          "from": [
+            7.5,
+            0,
+            7.5
+          ],
+          "to": [
+            8.5,
+            12,
+            8.5
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                0.0,
+                0.0,
+                1.0,
+                12.0
+              ],
+              "texture": "#shaft_long",
+              "tintindex": 1
+            },
+            "east": {
+              "uv": [
+                1.0,
+                0.0,
+                2.0,
+                12.0
+              ],
+              "texture": "#shaft_long",
+              "tintindex": 1
+            },
+            "south": {
+              "uv": [
+                2.0,
+                0.0,
+                3.0,
+                12.0
+              ],
+              "texture": "#shaft_long",
+              "tintindex": 1
+            },
+            "west": {
+              "uv": [
+                3.0,
+                0.0,
+                4.0,
+                12.0
+              ],
+              "texture": "#shaft_long",
+              "tintindex": 1
+            },
+            "up": {
+              "uv": [
+                4.0,
+                0.0,
+                5.0,
+                1.0
+              ],
+              "texture": "#shaft_long",
+              "tintindex": 1
+            },
+            "down": {
+              "uv": [
+                4.0,
+                1.0,
+                5.0,
+                2.0
+              ],
+              "texture": "#shaft_long",
+              "tintindex": 1
+            }
+          }
+        },
+        {
+          "name": "grip_wrap",
+          "from": [
+            7.5,
+            12,
+            7.5
+          ],
+          "to": [
+            8.5,
+            18,
+            8.5
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                0.0,
+                0.0,
+                1.0,
+                6.0
+              ],
+              "texture": "#grip_wrap",
+              "tintindex": 2
+            },
+            "east": {
+              "uv": [
+                1.0,
+                0.0,
+                2.0,
+                6.0
+              ],
+              "texture": "#grip_wrap",
+              "tintindex": 2
+            },
+            "south": {
+              "uv": [
+                2.0,
+                0.0,
+                3.0,
+                6.0
+              ],
+              "texture": "#grip_wrap",
+              "tintindex": 2
+            },
+            "west": {
+              "uv": [
+                3.0,
+                0.0,
+                4.0,
+                6.0
+              ],
+              "texture": "#grip_wrap",
+              "tintindex": 2
+            },
+            "up": {
+              "uv": [
+                4.0,
+                0.0,
+                5.0,
+                1.0
+              ],
+              "texture": "#grip_wrap",
+              "tintindex": 2
+            },
+            "down": {
+              "uv": [
+                4.0,
+                1.0,
+                5.0,
+                2.0
+              ],
+              "texture": "#grip_wrap",
+              "tintindex": 2
+            }
+          }
+        },
+        {
+          "name": "shaft_short",
+          "from": [
+            7.5,
+            18,
+            7.5
+          ],
+          "to": [
+            8.5,
+            23,
+            8.5
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                0.0,
+                0.0,
+                1.0,
+                5.0
+              ],
+              "texture": "#shaft_short",
+              "tintindex": 1
+            },
+            "east": {
+              "uv": [
+                1.0,
+                0.0,
+                2.0,
+                5.0
+              ],
+              "texture": "#shaft_short",
+              "tintindex": 1
+            },
+            "south": {
+              "uv": [
+                2.0,
+                0.0,
+                3.0,
+                5.0
+              ],
+              "texture": "#shaft_short",
+              "tintindex": 1
+            },
+            "west": {
+              "uv": [
+                3.0,
+                0.0,
+                4.0,
+                5.0
+              ],
+              "texture": "#shaft_short",
+              "tintindex": 1
+            },
+            "up": {
+              "uv": [
+                4.0,
+                0.0,
+                5.0,
+                1.0
+              ],
+              "texture": "#shaft_short",
+              "tintindex": 1
+            },
+            "down": {
+              "uv": [
+                4.0,
+                1.0,
+                5.0,
+                2.0
+              ],
+              "texture": "#shaft_short",
+              "tintindex": 1
+            }
+          }
+        },
+        {
+          "name": "core_sleeve",
+          "from": [
+            7.5,
+            23,
+            7.5
+          ],
+          "to": [
+            8.5,
+            25,
+            8.5
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                0.0,
+                0.0,
+                1.0,
+                2.0
+              ],
+              "texture": "#core_sleeve"
+            },
+            "east": {
+              "uv": [
+                1.0,
+                0.0,
+                2.0,
+                2.0
+              ],
+              "texture": "#core_sleeve"
+            },
+            "south": {
+              "uv": [
+                0.0,
+                2.0,
+                1.0,
+                4.0
+              ],
+              "texture": "#core_sleeve"
+            },
+            "west": {
+              "uv": [
+                2.0,
+                0.0,
+                3.0,
+                2.0
+              ],
+              "texture": "#core_sleeve"
+            },
+            "up": {
+              "uv": [
+                1.0,
+                2.0,
+                2.0,
+                3.0
+              ],
+              "texture": "#core_sleeve"
+            },
+            "down": {
+              "uv": [
+                2.0,
+                2.0,
+                3.0,
+                3.0
+              ],
+              "texture": "#core_sleeve"
+            }
+          }
+        }
+      ]
+    },
+    "base": {
+      "parent": "goety_tinker:item/staff_core_seat"
+    },
+    "core_model": {
+      "parent": "goety_tinker:item/staff_core_head"
+    },
+    "core_item/goety_tinker:nether_star": {
+      "parent": "goety_tinker:item/staff_core_item"
+    }
+  },
+  "display": {
+    "thirdperson_righthand": {
+      "translation": [
+        0,
+        -9,
+        1
+      ]
+    },
+    "thirdperson_lefthand": {
+      "translation": [
+        0,
+        -9,
+        1
+      ]
+    },
+    "firstperson_righthand": {
+      "translation": [
+        0,
+        -9,
+        0
+      ]
+    },
+    "firstperson_lefthand": {
+      "translation": [
+        0,
+        -9,
+        0
+      ]
+    },
+    "ground": {
+      "scale": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    },
+    "gui": {
+      "rotation": [
+        0,
+        -45,
+        -45
+      ],
+      "translation": [
+        -2.5,
+        -3.5,
+        0
+      ],
+      "scale": [
+        0.7,
+        0.7,
+        0.7
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        0,
+        -180,
+        -45
+      ],
+      "translation": [
+        3.5,
+        -4,
+        1
+      ],
+      "scale": [
+        0.75,
+        0.75,
+        0.75
+      ]
+    }
+  }
+}

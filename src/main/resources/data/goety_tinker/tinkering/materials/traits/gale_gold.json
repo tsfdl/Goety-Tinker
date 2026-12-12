@@ -1,0 +1,57 @@
+{
+  "default": [],
+  "perStat": {
+    "tconstruct:head": [
+      { "level": 1, "name": "goety_tinker:gale_haste" },
+      { "level": 1, "name": "goety_tinker:gale_bless" }
+    ],
+    "tconstruct:handle": [
+      { "level": 1, "name": "goety_tinker:gale_haste" },
+      { "level": 1, "name": "goety_tinker:gale_bless" }
+    ],
+    "tconstruct:binding": [
+      { "level": 1, "name": "goety_tinker:gale_haste" },
+      { "level": 1, "name": "goety_tinker:gale_bless" }
+    ],
+    "tconstruct:limb": [
+      { "level": 1, "name": "goety_tinker:gale_haste" },
+      { "level": 1, "name": "goety_tinker:gale_bless" }
+    ],
+    "tconstruct:grip": [
+      { "level": 1, "name": "goety_tinker:gale_haste" },
+      { "level": 1, "name": "goety_tinker:gale_bless" }
+    ],
+    "tconstruct:plating_helmet": [
+      { "level": 1, "name": "goety_tinker:gale_stride" },
+      { "level": 1, "name": "goety_tinker:gale_bless" }
+    ],
+    "tconstruct:plating_chestplate": [
+      { "level": 1, "name": "goety_tinker:gale_stride" },
+      { "level": 1, "name": "goety_tinker:gale_bless" }
+    ],
+    "tconstruct:plating_leggings": [
+      { "level": 1, "name": "goety_tinker:gale_stride" },
+      { "level": 1, "name": "goety_tinker:gale_bless" }
+    ],
+    "tconstruct:plating_boots": [
+      { "level": 1, "name": "goety_tinker:gale_stride" },
+      { "level": 1, "name": "goety_tinker:gale_bless" }
+    ],
+    "tconstruct:maille": [
+      { "level": 1, "name": "goety_tinker:gale_stride" },
+      { "level": 1, "name": "goety_tinker:gale_bless" }
+    ],
+    "tconstruct:plating_shield": [
+      { "level": 1, "name": "goety_tinker:gale_stride" },
+      { "level": 1, "name": "goety_tinker:gale_bless" }
+    ],
+    "goety_tinker:staff_core": [
+      { "level": 1, "name": "goety_tinker:gale_shot" },
+      { "level": 1, "name": "goety_tinker:wind" },
+      { "level": 1, "name": "goety_tinker:gale_bless" }
+    ],
+    "goety_tinker:staff_shaft": [
+      { "level": 1, "name": "goety_tinker:gale_bless" }
+    ]
+  }
+}

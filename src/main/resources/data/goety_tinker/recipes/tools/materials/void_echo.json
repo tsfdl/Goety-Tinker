@@ -1,0 +1,9 @@
+{
+  "type": "tconstruct:material",
+  "ingredient": {
+    "item": "goety:void_echo"
+  },
+  "material": "goety_tinker:void_echo",
+  "needed": 1,
+  "value": 1
+}

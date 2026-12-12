@@ -1,0 +1,266 @@
+{
+  "credit": "Converted from user-provided Blockbench model",
+  "loader": "tconstruct:fluid_texture",
+  "parent": "block/block",
+  "textures": {
+    "0": "goety_tinker:block/soul_fusion_bricks",
+    "1": "goety_tinker:block/soul_fusion_io_back",
+    "2": "goety_tinker:block/soul_smeltery_controller_unformed",
+    "particle": "goety_tinker:block/soul_fusion_bricks"
+  },
+  "colors": [
+    {
+      "uvlock": true
+    }
+  ],
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#1"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "from": [
+        3,
+        10,
+        -1
+      ],
+      "to": [
+        13,
+        15,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3,
+            1,
+            13,
+            6
+          ],
+          "texture": "#2"
+        },
+        "east": {
+          "uv": [
+            3,
+            1,
+            4,
+            6
+          ],
+          "texture": "#2"
+        },
+        "west": {
+          "uv": [
+            12,
+            1,
+            13,
+            6
+          ],
+          "texture": "#2"
+        },
+        "up": {
+          "uv": [
+            3,
+            1,
+            13,
+            2
+          ],
+          "texture": "#2",
+          "rotation": 180
+        },
+        "down": {
+          "uv": [
+            3,
+            5,
+            13,
+            6
+          ],
+          "texture": "#2",
+          "rotation": 180
+        }
+      }
+    },
+    {
+      "from": [
+        4,
+        2,
+        -1.0625
+      ],
+      "to": [
+        12,
+        7.99,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            8,
+            12,
+            14
+          ],
+          "texture": "#2"
+        },
+        "east": {
+          "uv": [
+            4,
+            8,
+            5,
+            14
+          ],
+          "texture": "#2"
+        },
+        "west": {
+          "uv": [
+            11,
+            8,
+            12,
+            14
+          ],
+          "texture": "#2"
+        },
+        "up": {
+          "uv": [
+            4,
+            8,
+            12,
+            9
+          ],
+          "texture": "#2",
+          "rotation": 180
+        },
+        "down": {
+          "uv": [
+            4,
+            13,
+            12,
+            14
+          ],
+          "texture": "#2"
+        }
+      }
+    },
+    {
+      "from": [
+        12,
+        4,
+        -1
+      ],
+      "to": [
+        13,
+        6,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3,
+            10,
+            4,
+            12
+          ],
+          "texture": "#2"
+        },
+        "east": {
+          "uv": [
+            3,
+            10,
+            4,
+            12
+          ],
+          "texture": "#2"
+        },
+        "west": {
+          "uv": [
+            3,
+            10,
+            4,
+            12
+          ],
+          "texture": "#2"
+        },
+        "up": {
+          "uv": [
+            3,
+            10,
+            4,
+            11
+          ],
+          "texture": "#2"
+        },
+        "down": {
+          "uv": [
+            3,
+            11,
+            4,
+            12
+          ],
+          "texture": "#2"
+        }
+      }
+    }
+  ]
+}

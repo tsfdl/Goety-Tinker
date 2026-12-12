@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": [
+    "tconstruct:scythe",
+    "tconstruct:kama",
+    "tconstruct:sword",
+    "tconstruct:cleaver",
+    "tconstruct:hand_axe",
+    "tconstruct:broad_axe",
+    { "id": "tconstruct:minotaur_axe", "required": false }
+  ]
+}

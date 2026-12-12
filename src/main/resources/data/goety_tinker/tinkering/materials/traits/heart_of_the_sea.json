@@ -1,0 +1,15 @@
+{
+  "default": [],
+  "perStat": {
+    "goety_tinker:staff_core": [
+      {
+        "level": 1,
+        "name": "goety_tinker:abyss"
+      },
+      {
+        "level": 1,
+        "name": "goety_tinker:ocean_current"
+      }
+    ]
+  }
+}

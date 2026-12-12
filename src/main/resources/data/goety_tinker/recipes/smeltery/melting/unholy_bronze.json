@@ -1,0 +1,12 @@
+{
+  "type": "tconstruct:melting",
+  "ingredient": {
+    "item": "goety_tinker:unholy_bronze_ingot"
+  },
+  "result": {
+    "amount": 90,
+    "tag": "forge:molten_unholy_bronze"
+  },
+  "temperature": 1500,
+  "time": 60
+}

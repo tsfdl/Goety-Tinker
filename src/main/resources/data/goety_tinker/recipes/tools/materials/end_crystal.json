@@ -1,0 +1,7 @@
+{
+  "type": "tconstruct:material",
+  "ingredient": {"item": "minecraft:end_crystal"},
+  "material": "goety_tinker:end_crystal",
+  "needed": 1,
+  "value": 1
+}

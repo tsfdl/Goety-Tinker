@@ -1,0 +1,11 @@
+{
+  "default": [],
+  "perStat": {
+    "goety_tinker:staff_shaft": [
+      {
+        "level": 1,
+        "name": "goety_tinker:shadow_haste"
+      }
+    ]
+  }
+}

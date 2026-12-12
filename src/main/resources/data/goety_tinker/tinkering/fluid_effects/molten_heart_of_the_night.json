@@ -1,0 +1,29 @@
+{
+  "block_effects": [
+    {
+      "type": "tconstruct:mob_effect_cloud",
+      "effects": [
+        {
+          "effect": "minecraft:night_vision",
+          "level": 1,
+          "time": 60
+        },
+        {
+          "effect": "goety_tinker:sunlight_refusal",
+          "level": 1,
+          "time": 60
+        }
+      ]
+    }
+  ],
+  "entity_effects": [
+    {
+      "type": "goety_tinker:heart_of_the_night",
+      "time": 60
+    }
+  ],
+  "fluid": {
+    "amount": 25,
+    "tag": "forge:molten_heart_of_the_night"
+  }
+}

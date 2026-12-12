@@ -1,0 +1,11 @@
+{
+  "type": "mantle:empty_item",
+  "fluid": {
+    "amount": 250,
+    "tag": "goety_tinker:end_mineral"
+  },
+  "input": {
+    "item": "goety:end_mineral_bottle"
+  },
+  "result": "minecraft:glass_bottle"
+}

@@ -1,0 +1,9 @@
+{
+  "type": "tconstruct:material",
+  "ingredient": {
+    "item": "goety:animation_core"
+  },
+  "material": "goety_tinker:animation_core",
+  "needed": 1,
+  "value": 1
+}

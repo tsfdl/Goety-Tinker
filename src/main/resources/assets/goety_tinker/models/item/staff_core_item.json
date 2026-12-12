@@ -1,0 +1,19 @@
+{
+  "loader": "forge:item_layers",
+  "textures": {
+    "layer0": "minecraft:item/nether_star"
+  },
+  "transform": {
+    "origin": "corner",
+    "translation": [
+      0.375,
+      1.5625,
+      0.375
+    ],
+    "scale": [
+      0.25,
+      0.25,
+      0.25
+    ]
+  }
+}

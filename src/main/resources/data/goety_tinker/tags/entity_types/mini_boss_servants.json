@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "goety:wildfire",
+    "goety:wither_necromancer_servant",
+    "goety:redstone_golem",
+    "goety:black_beast",
+    "goety:drowned_necromancer_servant",
+    "goety_tinker:witherberus"
+  ]
+}

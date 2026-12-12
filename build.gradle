@@ -1,0 +1,249 @@
+plugins {
+    id 'eclipse'
+    id 'idea'
+    id 'maven-publish'
+    id 'net.minecraftforge.gradle' version '[6.0,6.2)'
+    // 首轮注册不启用旧 Mixin 配置。
+}
+
+version = mod_version
+group = mod_group_id
+
+base {
+    archivesName = mod_id
+}
+
+// Mojang ships Java 17 to end users in 1.18+, so your mod should target Java 17.
+java.toolchain.languageVersion = JavaLanguageVersion.of(17)
+
+println "Java: ${System.getProperty 'java.version'}, JVM: ${System.getProperty 'java.vm.version'} (${System.getProperty 'java.vendor'}), Arch: ${System.getProperty 'os.arch'}"
+minecraft {
+    // The mappings can be changed at any time and must be in the following format.
+    // Channel:   Version:
+    // official   MCVersion             Official field/method names from Mojang mapping files
+    // parchment  YYYY.MM.DD-MCVersion  Open community-sourced parameter names and javadocs layered on top of official
+    //
+    // You must be aware of the Mojang license when using the 'official' or 'parchment' mappings.
+    // See more information here: https://github.com/MinecraftForge/MCPConfig/blob/master/Mojang.md
+    //
+    // Parchment is an unofficial project maintained by ParchmentMC, separate from MinecraftForge
+    // Additional setup is needed to use their mappings: https://parchmentmc.org/docs/getting-started
+    //
+    // Use non-default mappings at your own risk. They may not always work.
+    // Simply re-run your setup task after changing the mappings to update your workspace.
+    mappings channel: mapping_channel, version: mapping_version
+
+    // When true, this property will have all Eclipse/IntelliJ IDEA run configurations run the "prepareX" task for the given run configuration before launching the game.
+    // In most cases, it is not necessary to enable.
+    // enableEclipsePrepareRuns = true
+    // enableIdeaPrepareRuns = true
+
+    // This property allows configuring Gradle's ProcessResources task(s) to run on IDE output locations before launching the game.
+    // It is REQUIRED to be set to true for this template to function.
+    // See https://docs.gradle.org/current/dsl/org.gradle.language.jvm.tasks.ProcessResources.html
+    copyIdeResources = true
+
+    // When true, this property will add the folder name of all declared run configurations to generated IDE run configurations.
+    // The folder name can be set on a run configuration using the "folderName" property.
+    // By default, the folder name of a run configuration is the name of the Gradle project containing it.
+    // generateRunFolders = true
+
+    // This property enables access transformers for use in development.
+    // They will be applied to the Minecraft artifact.
+    // The access transformer file can be anywhere in the project.
+    // However, it must be at "META-INF/accesstransformer.cfg" in the final mod jar to be loaded by Forge.
+    // This default location is a best practice to automatically put the file in the right place in the final jar.
+    // See https://docs.minecraftforge.net/en/latest/advanced/accesstransformers/ for more information.
+    // accessTransformer = file('src/main/resources/META-INF/accesstransformer.cfg')
+
+    // Default run configurations.
+    // These can be tweaked, removed, or duplicated as needed.
+    runs {
+        // applies to all the run configs below
+        configureEach {
+            workingDirectory project.file('run')
+
+            // Recommended logging data for a userdev environment
+            // The markers can be added/remove as needed separated by commas.
+            // "SCAN": For mods scan.
+            // "REGISTRIES": For firing of registry events.
+            // "REGISTRYDUMP": For getting the contents of all registries.
+            property 'forge.logging.markers', 'REGISTRIES'
+
+            // Recommended logging level for the console
+            // You can set various levels here.
+            // Please read: https://stackoverflow.com/questions/2031163/when-to-use-the-different-log-levels
+            property 'forge.logging.console.level', 'debug'
+
+            mods {
+                "${mod_id}" {
+                    source sourceSets.main
+                }
+            }
+        }
+
+        client {
+            // Comma-separated list of namespaces to load gametests from. Empty = all namespaces.
+            property 'forge.enabledGameTestNamespaces', mod_id
+        }
+
+        server {
+            property 'forge.enabledGameTestNamespaces', mod_id
+            args '--nogui'
+        }
+
+        // This run config launches GameTestServer and runs all registered gametests, then exits.
+        // By default, the server will crash when no gametests are provided.
+        // The gametest system is also enabled by default for other run configs under the /test command.
+        gameTestServer {
+            property 'forge.enabledGameTestNamespaces', mod_id
+        }
+
+        data {
+            // example of overriding the workingDirectory set in configureEach above
+            workingDirectory project.file('run-data')
+
+            // Specify the modid for data generation, where to output the resulting resource, and where to look for existing resources.
+            args '--mod', mod_id, '--all', '--output', file('src/generated/resources/'), '--existing', file('src/main/resources/')
+        }
+    }
+}
+
+// 保留旧资源原件，仅启用已重写功能需要的模型和数据。
+sourceSets.main.resources {
+    srcDir 'src/generated/resources'
+    include 'META-INF/mods.toml', 'pack.mcmeta', 'logo.png'
+    ['definition', 'stats', 'traits'].each { kind ->
+        include "data/goety_tinker/tinkering/materials/${kind}/**"
+        include "data/tconstruct/tinkering/materials/${kind}/**"
+    }
+    include 'data/goety_tinker/tinkering/tags/materials/**', 'data/tconstruct/tinkering/tags/materials/**'
+    ['forge', 'goety_tinker'].each { namespace ->
+        include "data/${namespace}/tags/fluids/molten_*.json"
+        ['crypt_slime', 'wither_slime', 'unholy_blood', 'undeath_potion'].each { id ->
+            include "data/${namespace}/tags/fluids/${id}.json"
+        }
+    }
+    include 'data/tconstruct/tags/fluids/tooltips/**'
+    include 'assets/*/lang/**', 'assets/*/tinkering/materials/**', 'assets/*/mantle/colors.json', 'assets/*/textures/**'
+    include 'assets/goety_tinker/mantle/fluid_texture/**', 'assets/goety_tinker/mantle/fluid_tooltips/**'
+    include 'assets/goety_tinker/models/block/fluid.json', 'assets/goety_tinker/models/block/fluid_blood.json'
+    include 'assets/goety_tinker/blockstates/*_fluid.json', 'assets/goety_tinker/models/item/*_bucket.json'
+    include 'assets/goety_tinker/models/item/staff.json', 'assets/goety_tinker/models/item/staff_core.json'
+    include 'assets/goety_tinker/models/item/staff_shaft.json', 'assets/goety_tinker/models/item/staff_grip.json'
+    include 'assets/goety_tinker/models/item/staff_core_base.json', 'assets/goety_tinker/models/item/staff_core_head.json'
+    include 'assets/goety_tinker/models/item/staff_core_seat.json', 'assets/goety_tinker/models/item/staff_core_item.json'
+}
+
+repositories {
+    mavenCentral {
+        content { includeGroup 'io.github.llamalad7' }
+    }
+    // JEI's official Maven supplies the compile-time API for the optional ritual page decoration.
+    maven {
+        name = 'BlameJared'
+        url = 'https://maven.blamejared.com'
+        content { includeGroup 'mezz.jei' }
+    }
+    // Modrinth maven for Tinkers' Construct, Mantle, Goety, and their dependencies.
+    maven {
+        name = 'Modrinth'
+        url = 'https://api.modrinth.com/maven'
+        content {
+            includeGroup 'maven.modrinth'
+        }
+    }
+    // 凶兆仅作可选编译 API，直接读取用户指定原件，不复制或并入成品。
+    flatDir {
+        name = 'goetyOminousCompileApi'
+        dirs 'D:/.minecraft/versions/诡厄/mods'
+        content { includeGroup 'local.goetyominous' }
+    }
+    // 本地 libs 目录：存放无法从公共 maven 稳定拉取的编译期 API（如 Jade）。
+    flatDir {
+        dirs 'libs', '.workbuddy/tmp'
+    }
+}
+
+dependencies {
+    // Specify the version of Minecraft to use.
+    // Any artifact can be supplied so long as it has a "userdev" classifier artifact and is a compatible patcher artifact.
+    // The "userdev" classifier will be requested and setup by ForgeGradle.
+    // If the group id is "net.minecraft" and the artifact id is one of ["client", "server", "joined"],
+    // then special handling is done to allow a setup of a vanilla dependency without the use of an external repository.
+    minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
+
+    // Tinkers' Construct + Mantle (SlimeKnights)
+    implementation fg.deobf("maven.modrinth:rxIIYO6c:${tconstruct_version_id}") // TConstruct 3.12.1.231
+    implementation fg.deobf("maven.modrinth:Cg6Uc79H:${mantle_version_id}") // Mantle 1.11.117
+
+    // 首轮不调用 Goety API，但开发实例仍加载硬前置及其依赖。
+    runtimeOnly fg.deobf("local.goety:goety:${goety_version}")
+    runtimeOnly fg.deobf("maven.modrinth:vvuO3ImH:${curios_version_id}") // Curios API
+    runtimeOnly fg.deobf("maven.modrinth:nU0bVIaL:${patchouli_version_id}") // Patchouli
+
+    // Example mod dependency using a mod jar from ./libs with a flat dir repository
+    // This maps to ./libs/coolmod-${mc_version}-${coolmod_version}.jar
+    // The group id is ignored when searching -- in this case, it is "blank"
+    // implementation fg.deobf("blank:coolmod-${mc_version}:${coolmod_version}")
+
+    // For more info:
+    // http://www.gradle.org/docs/current/userguide/artifact_dependencies_tutorial.html
+    // http://www.gradle.org/docs/current/userguide/dependency_management.html
+}
+
+// This block of code expands all declared replace properties in the specified resource targets.
+// A missing property will result in an error. Properties are expanded using ${} Groovy notation.
+// When "copyIdeResources" is enabled, this will also run before the game launches in IDE environments.
+// See https://docs.gradle.org/current/dsl/org.gradle.language.jvm.tasks.ProcessResources.html
+tasks.named('processResources', ProcessResources).configure {
+    var replaceProperties = [
+            minecraft_version: minecraft_version, minecraft_version_range: minecraft_version_range,
+            forge_version: forge_version, forge_version_range: forge_version_range,
+            loader_version_range: loader_version_range,
+            mod_id: mod_id, mod_name: mod_name, mod_license: mod_license, mod_version: mod_version,
+            mod_authors: mod_authors, mod_description: mod_description,
+            goety_version: goety_version,
+    ]
+    inputs.properties replaceProperties
+    filteringCharset = 'UTF-8'
+
+    filesMatching(['META-INF/mods.toml', 'pack.mcmeta']) {
+        expand replaceProperties + [project: project]
+    }
+}
+
+// 首轮只有普通 Forge 模组入口，不装载旧派系转换服务或其嵌套 JAR。
+def gameModJar = tasks.named('jar', Jar)
+gameModJar.configure {
+    from('LICENSE.txt')
+    manifest {
+        attributes([
+                'Specification-Title'     : mod_id,
+                'Specification-Vendor'    : mod_authors,
+                'Specification-Version'   : '1',
+                'Implementation-Title'    : project.name,
+                'Implementation-Version'  : project.jar.archiveVersion,
+                'Implementation-Vendor'   : mod_authors,
+                'Implementation-Timestamp': new Date().format("yyyy-MM-dd'T'HH:mm:ssZ")
+        ])
+    }
+    finalizedBy 'reobfJar'
+}
+
+publishing {
+    publications {
+        register('mavenJava', MavenPublication) {
+            artifact(gameModJar)
+        }
+    }
+    repositories {
+        maven {
+            url "file://${project.projectDir}/mcmodsrepo"
+        }
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8' // Use the UTF-8 charset for Java compilation
+}

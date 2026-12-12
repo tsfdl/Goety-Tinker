@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "goety_tinker:block/stripped_nahuatl_log_top",
+    "side": "goety_tinker:block/stripped_nahuatl_log"
+  }
+}

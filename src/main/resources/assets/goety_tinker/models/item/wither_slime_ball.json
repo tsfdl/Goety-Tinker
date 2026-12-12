@@ -1,0 +1,4 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": { "layer0": "goety_tinker:item/wither_slime_ball" }
+}

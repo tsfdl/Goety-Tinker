@@ -1,0 +1,17 @@
+{
+  "block_effects": [
+    {
+      "type": "goety_tinker:necrotic_pool"
+    }
+  ],
+  "entity_effects": [
+    {
+      "type": "goety_tinker:undead_resistance",
+      "time": 60
+    }
+  ],
+  "fluid": {
+    "amount": 25,
+    "tag": "forge:molten_crypt_stone"
+  }
+}

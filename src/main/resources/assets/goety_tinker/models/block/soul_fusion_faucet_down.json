@@ -1,0 +1,4 @@
+{
+  "parent": "tconstruct:block/template/faucet_up",
+  "textures": { "tex": "goety_tinker:block/soul_fusion_stone" }
+}

@@ -1,0 +1,7 @@
+{
+  "type": "tconstruct:melting",
+  "ingredient": { "tag": "forge:slimeball/crypt" },
+  "result": { "amount": 250, "fluid": "goety_tinker:crypt_slime" },
+  "temperature": 10,
+  "time": 29
+}

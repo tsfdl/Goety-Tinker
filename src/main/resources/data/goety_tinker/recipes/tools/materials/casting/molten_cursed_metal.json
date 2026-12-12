@@ -1,0 +1,9 @@
+{
+  "type": "tconstruct:material_fluid",
+  "fluid": {
+    "amount": 90,
+    "tag": "forge:molten_cursed_metal"
+  },
+  "output": "goety_tinker:cursed_metal",
+  "temperature": 1100
+}

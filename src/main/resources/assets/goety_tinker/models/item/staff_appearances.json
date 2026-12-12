@@ -1,0 +1,45 @@
+{
+  "loader": "goety_tinker:staff_appearances",
+  "materials": {
+    "goety_tinker:melon": {
+      "head": {
+        "model": "minecraft:block/melon"
+      }
+    },
+    "goety_tinker:pumpkin": {
+      "head": {
+        "model": "minecraft:block/pumpkin"
+      }
+    },
+    "goety_tinker:skull": {
+      "head": {
+        "skull": "minecraft:skeleton_skull"
+      }
+    },
+    "goety_tinker:wither_skull": {
+      "head": {
+        "skull": "minecraft:wither_skeleton_skull"
+      }
+    },
+    "goety_tinker:end_crystal": {
+      "head": {
+        "entity": "minecraft:end_crystal",
+        "scale": [0.40, 0.40, 0.40],
+        "staff": {"offset": [0, 7, 0]},
+        "core": {"offset": [0, 7, 0]}
+      }
+    },
+    "goety_tinker:nether_star": {
+      "head": {
+        "item": "minecraft:nether_star",
+        "pivot": [8.5, 7.5, 8.0],
+        "staff": {
+          "offset": [0, 2, 0]
+        },
+        "core": {
+          "offset": [0, 2, 0]
+        }
+      }
+    }
+  }
+}

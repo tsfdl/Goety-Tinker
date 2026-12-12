@@ -1,0 +1,9 @@
+{
+  "type": "tconstruct:material",
+  "ingredient": {
+    "item": "goety:soul_ruby"
+  },
+  "material": "goety_tinker:soul_ruby",
+  "needed": 1,
+  "value": 1
+}

@@ -1,0 +1,9 @@
+{
+  "type": "tconstruct:material",
+  "ingredient": {
+    "item": "goety:cursed_ingot"
+  },
+  "material": "goety_tinker:cursed_metal",
+  "needed": 1,
+  "value": 1
+}

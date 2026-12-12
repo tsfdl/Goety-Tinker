@@ -1,0 +1,27 @@
+{
+  "entity_effects": [
+    {
+      "type": "tconstruct:mob_effect",
+      "action": "set",
+      "effect": "goety:nyctophobia",
+      "level": 1,
+      "time": 60
+    }
+  ],
+  "fluid": {
+    "amount": 25,
+    "tag": "forge:molten_shade_stone"
+  },
+  "block_effects": [
+    {
+      "type": "tconstruct:mob_effect_cloud",
+      "effects": [
+        {
+          "effect": "goety:nyctophobia",
+          "level": 1,
+          "time": 60
+        }
+      ]
+    }
+  ]
+}

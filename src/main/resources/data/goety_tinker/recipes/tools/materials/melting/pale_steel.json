@@ -1,0 +1,9 @@
+{
+  "type": "tconstruct:material_melting",
+  "input": "goety_tinker:pale_steel",
+  "result": {
+    "amount": 90,
+    "tag": "forge:molten_pale_steel"
+  },
+  "temperature": 1100
+}

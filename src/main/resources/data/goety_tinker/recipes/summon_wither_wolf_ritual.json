@@ -1,0 +1,22 @@
+{
+  "type": "goety:ritual",
+  "ritual_type": "goety:summon_tamed_no_variant",
+  "activation_item": {
+    "item": "tconstruct:necrotic_bone"
+  },
+  "craftType": "expert_nether",
+  "entity_to_summon": "goety_tinker:wither_wolf",
+  "soulCost": 1,
+  "duration": 10,
+  "ingredients": [
+    {
+      "item": "tconstruct:necrotic_bone"
+    },
+    {
+      "item": "tconstruct:necrotic_bone"
+    }
+  ],
+  "result": {
+    "item": "goety:jei_dummy/none"
+  }
+}

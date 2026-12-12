@@ -1,0 +1,13 @@
+{
+  "type": "tconstruct:material",
+  "ingredient": {
+    "item": "goety:pale_steel_block"
+  },
+  "leftover": {
+    "count": 1,
+    "item": "goety:pale_steel_ingot"
+  },
+  "material": "goety_tinker:pale_steel",
+  "needed": 1,
+  "value": 9
+}

@@ -1,0 +1,9 @@
+{
+  "type": "tconstruct:severing",
+  "entity": {
+    "type": "goety:hostile_redstone_golem"
+  },
+  "looting_bonus": 0.01,
+  "per_level_chance": 0.05,
+  "result": "goety:redstone_golem_skull"
+}

@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": { "model": "goety_tinker:block/soul_fusion_casting_basin" },
+    "facing=south": { "model": "goety_tinker:block/soul_fusion_casting_basin", "y": 180 },
+    "facing=west": { "model": "goety_tinker:block/soul_fusion_casting_basin", "y": 270 },
+    "facing=east": { "model": "goety_tinker:block/soul_fusion_casting_basin", "y": 90 }
+  }
+}

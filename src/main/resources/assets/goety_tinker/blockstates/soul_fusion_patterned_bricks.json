@@ -1,0 +1,6 @@
+{
+  "variants": {
+    "in_structure=false": { "model": "goety_tinker:block/soul_fusion_patterned_bricks" },
+    "in_structure=true": { "model": "goety_tinker:block/soul_fusion_patterned_bricks" }
+  }
+}

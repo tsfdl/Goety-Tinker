@@ -1,0 +1,9 @@
+{
+  "type": "tconstruct:material",
+  "ingredient": {
+    "item": "goety:shade_stone"
+  },
+  "material": "goety_tinker:shade_stone",
+  "needed": 1,
+  "value": 1
+}
