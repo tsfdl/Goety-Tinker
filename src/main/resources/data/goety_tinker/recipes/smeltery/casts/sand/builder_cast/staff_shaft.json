@@ -1,0 +1,7 @@
+{
+  "type": "tconstruct:item_part_builder",
+  "pattern": "goety_tinker:staff_shaft",
+  "pattern_item": {"tag": "tconstruct:casts/sand"},
+  "result": "goety_tinker:staff_shaft_sand_cast",
+  "title_key": "tconstruct:sand_cast"
+}

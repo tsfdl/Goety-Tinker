@@ -7,12 +7,22 @@ group = mod_group_id
 base { archivesName = mod_id }
 java.toolchain.languageVersion = JavaLanguageVersion.of(17)
 
+def staffMixinConfig = 'goety_tinker.mixins.json'
+def mixinExtrasVersion = '0.5.5'
+configurations {
+    bundledMixinExtras {
+        canBeConsumed = false
+        transitive = false
+    }
+}
+
 minecraft {
     mappings channel: mapping_channel, version: mapping_version
     copyIdeResources = true
     runs {
         configureEach {
             workingDirectory project.file('run')
+            args '--mixin.config', staffMixinConfig
             mods {
                 "${mod_id}" { source sourceSets.main }
             }
@@ -41,6 +51,9 @@ dependencies {
     implementation fg.deobf("local.goety:goety:${goety_version}")
     runtimeOnly fg.deobf("maven.modrinth:vvuO3ImH:${curios_version_id}")
     runtimeOnly fg.deobf("maven.modrinth:nU0bVIaL:${patchouli_version_id}")
+    compileOnly "io.github.llamalad7:mixinextras-common:${mixinExtrasVersion}"
+    runtimeOnly "io.github.llamalad7:mixinextras-forge:${mixinExtrasVersion}"
+    bundledMixinExtras "io.github.llamalad7:mixinextras-forge:${mixinExtrasVersion}"
 }
 
 tasks.named('processResources', ProcessResources).configure {
@@ -78,6 +91,10 @@ def gameJar = tasks.named('jar', Jar) {
     archiveClassifier = 'game'
     destinationDirectory = layout.buildDirectory.dir('game-mod')
     from('LICENSE.txt')
+    manifest { attributes('MixinConfigs': staffMixinConfig) }
+    // Forge discovers the dependency from the inner game mod, not the outer service JAR.
+    from('src/distribution/resources')
+    into('META-INF/jarjar') { from(configurations.bundledMixinExtras) }
     finalizedBy 'reobfJar'
 }
 

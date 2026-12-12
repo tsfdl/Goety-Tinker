@@ -1,0 +1,7 @@
+{
+  "type": "tconstruct:item_part_builder",
+  "pattern": "goety_tinker:staff_shaft",
+  "pattern_item": {"tag": "forge:sand/colorless"},
+  "result": {"count": 4, "item": "goety_tinker:staff_shaft_sand_cast"},
+  "title_key": "tconstruct:sand_cast"
+}

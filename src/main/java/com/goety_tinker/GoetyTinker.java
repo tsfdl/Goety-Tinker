@@ -7,6 +7,7 @@ import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
+import slimeknights.tconstruct.library.tools.part.PartCastItem;
 import slimeknights.tconstruct.library.tools.part.ToolPartItem;
 
 @Mod(GoetyTinker.ID)
@@ -29,6 +30,13 @@ public final class GoetyTinker {
 
     static {
         ITEMS.register("staff_core_base", () -> new Item(new Item.Properties()));
+        registerStaffShaftCast("staff_shaft_cast");
+        registerStaffShaftCast("staff_shaft_sand_cast");
+        registerStaffShaftCast("staff_shaft_red_sand_cast");
+    }
+
+    private static void registerStaffShaftCast(String id) {
+        ITEMS.register(id, () -> new PartCastItem(new Item.Properties(), STAFF_SHAFT));
     }
 
     public GoetyTinker() {

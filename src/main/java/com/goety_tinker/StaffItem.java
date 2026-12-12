@@ -105,17 +105,17 @@ public final class StaffItem extends ModifiableItem implements IWand {
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
-        return ToolStack.from(stack).isBroken() ? InteractionResultHolder.fail(stack) : wand().use(level, player, hand);
+        return ToolStack.from(stack).isBroken() ? InteractionResultHolder.pass(stack) : wand().use(level, player, hand);
     }
 
     @Override
     public InteractionResult useOn(UseOnContext context) {
-        return ToolStack.from(context.getItemInHand()).isBroken() ? InteractionResult.FAIL : wand().useOn(context);
+        return ToolStack.from(context.getItemInHand()).isBroken() ? InteractionResult.PASS : wand().useOn(context);
     }
 
     @Override
     public InteractionResult interactLivingEntity(ItemStack stack, Player player, LivingEntity target, InteractionHand hand) {
-        return ToolStack.from(stack).isBroken() ? InteractionResult.FAIL : wand().interactLivingEntity(stack, player, target, hand);
+        return ToolStack.from(stack).isBroken() ? InteractionResult.PASS : wand().interactLivingEntity(stack, player, target, hand);
     }
 
     @Override
@@ -149,9 +149,8 @@ public final class StaffItem extends ModifiableItem implements IWand {
 
     @Override
     public void releaseUsing(ItemStack stack, Level level, LivingEntity entity, int remaining) {
-        if (!ToolStack.from(stack).isBroken()) {
-            wand().releaseUsing(stack, level, entity, remaining);
-        }
+        // Even a broken staff must let the native spell end its active use.
+        wand().releaseUsing(stack, level, entity, remaining);
     }
 
     @Override

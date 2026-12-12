@@ -1,0 +1,6 @@
+{
+  "type": "tconstruct:molding_table",
+  "material": {"tag": "tconstruct:casts/sand"},
+  "pattern": {"type": "tconstruct:material", "item": "goety_tinker:staff_shaft"},
+  "result": "goety_tinker:staff_shaft_sand_cast"
+}

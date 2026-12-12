@@ -1,0 +1,9 @@
+{
+  "type": "tconstruct:material",
+  "ingredient": {
+    "item": "goety:hunger_core"
+  },
+  "material": "goety_tinker:hunger_core",
+  "needed": 1,
+  "value": 1
+}

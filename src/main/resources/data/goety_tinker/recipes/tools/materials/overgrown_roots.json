@@ -1,0 +1,9 @@
+{
+  "type": "tconstruct:material",
+  "ingredient": {
+    "item": "goety:overgrown_roots"
+  },
+  "material": "goety_tinker:overgrown_roots",
+  "needed": 1,
+  "value": 1
+}

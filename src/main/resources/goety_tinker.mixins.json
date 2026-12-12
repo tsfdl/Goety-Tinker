@@ -1,0 +1,10 @@
+{
+  "required": true,
+  "minVersion": "0.8.5",
+  "package": "com.goety_tinker.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "mixinextras": {
+    "minVersion": "0.5.5"
+  },
+  "mixins": ["StaffMeleeWearMixin"]
+}

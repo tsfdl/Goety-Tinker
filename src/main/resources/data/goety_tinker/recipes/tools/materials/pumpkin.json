@@ -1,0 +1,9 @@
+{
+  "type": "tconstruct:material",
+  "ingredient": {
+    "item": "minecraft:pumpkin"
+  },
+  "material": "goety_tinker:pumpkin",
+  "needed": 1,
+  "value": 1
+}

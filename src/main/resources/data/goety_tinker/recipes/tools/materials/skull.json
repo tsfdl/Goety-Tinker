@@ -1,0 +1,9 @@
+{
+  "type": "tconstruct:material",
+  "ingredient": {
+    "item": "minecraft:skeleton_skull"
+  },
+  "material": "goety_tinker:skull",
+  "needed": 1,
+  "value": 1
+}

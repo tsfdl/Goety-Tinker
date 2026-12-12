@@ -13,7 +13,7 @@ import slimeknights.mantle.data.loadable.primitive.IntLoadable;
 import slimeknights.mantle.data.loadable.record.RecordLoadable;
 import slimeknights.mantle.util.typed.TypedMap;
 import slimeknights.tconstruct.library.materials.MaterialRegistry;
-import slimeknights.tconstruct.library.materials.stats.IMaterialStats;
+import slimeknights.tconstruct.library.materials.stats.IRepairableMaterialStats;
 import slimeknights.tconstruct.library.materials.stats.MaterialStatType;
 import slimeknights.tconstruct.library.materials.stats.MaterialStatsId;
 import slimeknights.tconstruct.library.modifiers.Modifier;
@@ -107,7 +107,10 @@ final class StaffMaterials {
         }
     };
 
-    private interface PartStats extends IMaterialStats {
+    private interface PartStats extends IRepairableMaterialStats {
+        // The native repair recipe divides this basis by three per standard material unit.
+        static int repairBasis(int perMaterialUnit) { return 3 * perMaterialUnit; }
+
         @Override default List<Component> getLocalizedDescriptions() { return List.of(); }
     }
 
@@ -116,6 +119,7 @@ final class StaffMaterials {
                 RecordLoadable.create(WAND_LEVEL.nullableField("wand_level", Core::wandLevel), Core::new));
 
         @Override public MaterialStatType<Core> getType() { return TYPE; }
+        @Override public int durability() { return PartStats.repairBasis(50); }
         @Override public List<Component> getLocalizedInfo() { return List.of(); }
         @Override public void apply(ModifierStatsBuilder builder, float scale) {
             // Wand level is stored for the casting layer and is not an ordinary tool stat.
@@ -127,6 +131,7 @@ final class StaffMaterials {
                 RecordLoadable.create(FloatLoadable.ANY.defaultField("melee_damage", 0f, Shaft::meleeDamage), Shaft::new));
 
         @Override public MaterialStatType<Shaft> getType() { return TYPE; }
+        @Override public int durability() { return PartStats.repairBasis(40); }
         @Override public List<Component> getLocalizedInfo() { return List.of(ToolStats.ATTACK_DAMAGE.formatValue(meleeDamage)); }
         @Override public void apply(ModifierStatsBuilder builder, float scale) {
             ToolStats.ATTACK_DAMAGE.add(builder, meleeDamage * scale);
@@ -138,6 +143,7 @@ final class StaffMaterials {
                 RecordLoadable.create(FloatLoadable.ANY.defaultField("melee_speed", 0f, Grip::meleeSpeed), Grip::new));
 
         @Override public MaterialStatType<Grip> getType() { return TYPE; }
+        @Override public int durability() { return PartStats.repairBasis(10); }
         @Override public List<Component> getLocalizedInfo() { return List.of(ToolStats.ATTACK_SPEED.formatValue(meleeSpeed)); }
         @Override public void apply(ModifierStatsBuilder builder, float scale) {
             ToolStats.ATTACK_SPEED.add(builder, meleeSpeed * scale);
