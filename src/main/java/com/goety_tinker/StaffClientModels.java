@@ -236,9 +236,27 @@ public final class StaffClientModels {
         }
     }
 
+    private static final class StarPass extends BakedModelWrapper<BakedModel> {
+        StarPass(BakedModel original) {
+            super(original);
+        }
+
+        @Override
+        public List<RenderType> getRenderTypes(ItemStack stack, boolean direct) {
+            List<RenderType> types = originalModel.getRenderTypes(stack, direct);
+            RenderType foil = direct ? RenderType.glintDirect() : RenderType.glint();
+            if (types.isEmpty() || types.contains(foil)) return types;
+            List<RenderType> result = new ArrayList<>(types);
+            result.add(foil);
+            return result;
+        }
+    }
+
     private static final class StaffModel extends BakedModelWrapper<CompositeModel.Baked> {
         private final boolean assembled;
         private final List<BakedModel> defaultParts;
+        private final BakedModel starSprite;
+        private final boolean starHasFoil;
         private final ItemOverrides heads = new ItemOverrides() {
             private final BakedModel nativeModel = new BakedModelWrapper<StaffModel>(StaffModel.this) {
                 @Override public boolean isCustomRenderer() { return true; }
@@ -269,6 +287,8 @@ public final class StaffClientModels {
             super(original);
             this.assembled = assembled;
             this.defaultParts = selectParts(original.getPart("core_model"), true);
+            this.starSprite = original.getPart("core_item/goety_tinker:nether_star");
+            this.starHasFoil = starSprite != null && Items.NETHER_STAR.getDefaultInstance().hasFoil();
         }
 
         private List<BakedModel> selectParts(BakedModel core, boolean showBase) {
@@ -317,7 +337,14 @@ public final class StaffClientModels {
                     ? defaultParts : selectParts(core, showBase);
             List<BakedModel> passes = new ArrayList<>(parts.size());
             for (BakedModel part : parts) {
+                int start = passes.size();
                 appendRenderPasses(passes, part, stack, fabulous);
+                // Forge already draws foil on every pass if the host item itself has foil.
+                if (part == starSprite && starHasFoil && !stack.hasFoil()) {
+                    for (int i = start; i < passes.size(); i++) {
+                        passes.set(i, new StarPass(passes.get(i)));
+                    }
+                }
             }
             return passes;
         }
