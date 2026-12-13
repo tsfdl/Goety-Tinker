@@ -1,0 +1,6 @@
+The sledge_hammer, vein_hammer and scythe tool definitions are adapted from
+Tinkers' Construct 3.12.1.231 (https://github.com/SlimeKnights/TinkersConstruct).
+Copyright (c) 2022 SlimeKnights. MIT License; see the bundled LICENSE.txt.
+Changes: replace attack modules and add the scythe reach trait.
+The sweeping_edge upgrade and salvage recipes are also adapted from the same
+source under the same license; scythe and kama are added to eligible tools.

@@ -46,5 +46,8 @@ public final class GoetyTinker {
         StaffInteractionNetwork.register();
         ModFluids.register(bus);
         StaffCoreRituals.register(bus);
+        bus.addListener(HammerAttackModule::register);
+        bus.addListener(ScytheAttackModule::register);
+        bus.addListener(ScytheReachModifier::register);
     }
 }

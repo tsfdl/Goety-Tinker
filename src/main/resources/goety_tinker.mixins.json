@@ -6,6 +6,7 @@
   "mixinextras": {
     "minVersion": "0.5.5"
   },
-  "mixins": ["StaffMeleeWearMixin", "StaffEntityInteractionMixin", "StaffMobUtilMixin", "StaffWandUtilMixin", "TwoHandedAttackSpeedMixin"],
+  "mixins": ["StaffMeleeWearMixin", "StaffEntityInteractionMixin", "StaffMobUtilMixin", "StaffWandUtilMixin", "TwoHandedAttackSpeedMixin",
+    "CircleWeaponAttackMixin", "CircleAttackDamageMixin", "DarkScytheSweepDamageMixin"],
   "client": ["StaffInputMixin", "StaffClientPacketMixin"]
 }
