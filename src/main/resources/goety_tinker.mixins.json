@@ -6,5 +6,5 @@
   "mixinextras": {
     "minVersion": "0.5.5"
   },
-  "mixins": ["StaffMeleeWearMixin"]
+  "mixins": ["StaffMeleeWearMixin", "TwoHandedAttackSpeedMixin"]
 }
