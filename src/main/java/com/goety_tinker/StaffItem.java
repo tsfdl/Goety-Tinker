@@ -20,12 +20,16 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.UseAnim;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
+import net.minecraftforge.common.ToolAction;
+import net.minecraftforge.common.ToolActions;
 import net.minecraftforge.common.capabilities.Capability;
 import net.minecraftforge.common.capabilities.ICapabilityProvider;
 import net.minecraftforge.common.capabilities.ICapabilitySerializable;
 import net.minecraftforge.common.capabilities.ForgeCapabilities;
 import net.minecraftforge.common.util.LazyOptional;
 import slimeknights.tconstruct.library.materials.MaterialRegistry;
+import slimeknights.tconstruct.library.modifiers.ModifierEntry;
+import slimeknights.tconstruct.library.modifiers.ModifierHooks;
 import slimeknights.tconstruct.library.tools.definition.ToolDefinition;
 import slimeknights.tconstruct.library.tools.item.ModifiableItem;
 import slimeknights.tconstruct.library.tools.nbt.ToolStack;
@@ -105,17 +109,52 @@ public final class StaffItem extends ModifiableItem implements IWand {
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
-        return ToolStack.from(stack).isBroken() ? InteractionResultHolder.pass(stack) : wand().use(level, player, hand);
+        if (ToolStack.from(stack).isBroken()) {
+            return InteractionResultHolder.pass(stack);
+        }
+        if (StaffInteraction.isModifierInput(player, hand)) {
+            return super.use(level, player, hand);
+        }
+        clearBeforeCast(stack, player);
+        return wand().use(level, player, hand);
+    }
+
+    @Override
+    public InteractionResult onItemUseFirst(ItemStack stack, UseOnContext context) {
+        return StaffInteraction.isModifierInput(context.getPlayer(), context.getHand()) && !ToolStack.from(stack).isBroken()
+                ? super.onItemUseFirst(stack, context) : InteractionResult.PASS;
     }
 
     @Override
     public InteractionResult useOn(UseOnContext context) {
-        return ToolStack.from(context.getItemInHand()).isBroken() ? InteractionResult.PASS : wand().useOn(context);
+        ItemStack stack = context.getItemInHand();
+        if (ToolStack.from(stack).isBroken()) {
+            return InteractionResult.PASS;
+        }
+        Player player = context.getPlayer();
+        if (StaffInteraction.isModifierInput(player, context.getHand())) {
+            return super.useOn(context);
+        }
+        clearBeforeCast(stack, player);
+        return wand().useOn(context);
     }
 
     @Override
     public InteractionResult interactLivingEntity(ItemStack stack, Player player, LivingEntity target, InteractionHand hand) {
-        return ToolStack.from(stack).isBroken() ? InteractionResult.PASS : wand().interactLivingEntity(stack, player, target, hand);
+        if (ToolStack.from(stack).isBroken()) {
+            return InteractionResult.PASS;
+        }
+        if (StaffInteraction.isModifierInput(player, hand)) {
+            return super.interactLivingEntity(stack, player, target, hand);
+        }
+        clearBeforeCast(stack, player);
+        return wand().interactLivingEntity(stack, player, target, hand);
+    }
+
+    private static void clearBeforeCast(ItemStack stack, Player player) {
+        if (player == null || player.getUseItem() != stack) {
+            StaffInteraction.clearInactive(stack);
+        }
     }
 
     @Override
@@ -133,15 +172,54 @@ public final class StaffItem extends ModifiableItem implements IWand {
         wand().inventoryTick(stack, level, entity, slot, selected);
     }
 
-    @Override public int getUseDuration(ItemStack stack) { return wand().getUseDuration(stack); }
-    @Override public UseAnim getUseAnimation(ItemStack stack) { return wand().getUseAnimation(stack); }
+    @Override
+    public int getUseDuration(ItemStack stack) {
+        return StaffInteraction.usesModifiers(stack) ? super.getUseDuration(stack) : wand().getUseDuration(stack);
+    }
+
+    @Override
+    public UseAnim getUseAnimation(ItemStack stack) {
+        return StaffInteraction.usesModifiers(stack) ? super.getUseAnimation(stack) : wand().getUseAnimation(stack);
+    }
+
+    @Override
+    public boolean canContinueUsing(ItemStack oldStack, ItemStack newStack) {
+        // Do not transfer a modifier use to a new wand; a synced copy of the active stack is not a swap.
+        if (StaffInteraction.isLocalModifierUse(oldStack) && oldStack != newStack
+                && !StaffInteraction.acceptClientSnapshot(oldStack, newStack)) {
+            return false;
+        }
+        return super.canContinueUsing(oldStack, newStack);
+    }
+
+    @Override
+    public boolean canPerformAction(ItemStack stack, ToolAction action) {
+        if (action != ToolActions.SHIELD_BLOCK) {
+            return super.canPerformAction(stack, action);
+        }
+        ToolStack tool = ToolStack.from(stack);
+        ModifierEntry active = StaffInteraction.activeModifier(tool);
+        return stack.getCount() == 1 && !tool.isBroken() && active != ModifierEntry.EMPTY
+                && active.getHook(ModifierHooks.TOOL_ACTION).canPerformAction(tool, active, action);
+    }
     @Override public int SoulUse(LivingEntity entity, ItemStack stack) { return wand().SoulUse(entity, stack); }
     @Override public int ShotsFired(ItemStack stack) { return wand().ShotsFired(stack); }
 
     @Override
     public void onUseTick(Level level, LivingEntity entity, ItemStack stack, int remaining) {
-        if (ToolStack.from(stack).isBroken()) {
-            entity.stopUsingItem();
+        ToolStack tool = ToolStack.from(stack);
+        ModifierEntry active = StaffInteraction.activeModifier(tool);
+        if (active != ModifierEntry.EMPTY || StaffInteraction.isLocalModifierUse(stack)) {
+            if (tool.isBroken() || active == ModifierEntry.EMPTY) {
+                entity.stopUsingItem();
+            } else {
+                super.onUseTick(level, entity, stack, remaining);
+            }
+            return;
+        }
+        if (tool.isBroken()) {
+            // Let Goety apply its normal release cooldown before vanilla stops use.
+            entity.releaseUsingItem();
             return;
         }
         wand().onUseTick(level, entity, stack, remaining);
@@ -149,12 +227,35 @@ public final class StaffItem extends ModifiableItem implements IWand {
 
     @Override
     public void releaseUsing(ItemStack stack, Level level, LivingEntity entity, int remaining) {
-        // Even a broken staff must let the native spell end its active use.
-        wand().releaseUsing(stack, level, entity, remaining);
+        if (StaffInteraction.activeModifier(ToolStack.from(stack)) != ModifierEntry.EMPTY) {
+            super.releaseUsing(stack, level, entity, remaining);
+        } else if (!StaffInteraction.isLocalModifierUse(stack)) {
+            // Even a broken staff must let the native spell end its active use.
+            wand().releaseUsing(stack, level, entity, remaining);
+        }
+    }
+
+    @Override
+    public void onStopUsing(ItemStack stack, LivingEntity entity, int remaining) {
+        if (StaffInteraction.usesModifiers(stack)) {
+            try {
+                super.onStopUsing(stack, entity, remaining);
+            } finally {
+                try {
+                    StaffInteraction.clearClientSnapshotOnStop(stack, entity);
+                } finally {
+                    StaffInteraction.forget(stack);
+                }
+            }
+        }
     }
 
     @Override
     public ItemStack finishUsingItem(ItemStack stack, Level level, LivingEntity entity) {
-        return ToolStack.from(stack).isBroken() ? stack : wand().finishUsingItem(stack, level, entity);
+        ToolStack tool = ToolStack.from(stack);
+        if (StaffInteraction.activeModifier(tool) != ModifierEntry.EMPTY) {
+            return tool.isBroken() ? stack : super.finishUsingItem(stack, level, entity);
+        }
+        return tool.isBroken() || StaffInteraction.isLocalModifierUse(stack) ? stack : wand().finishUsingItem(stack, level, entity);
     }
 }

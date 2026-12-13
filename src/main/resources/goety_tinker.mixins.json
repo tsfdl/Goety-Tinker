@@ -6,5 +6,6 @@
   "mixinextras": {
     "minVersion": "0.5.5"
   },
-  "mixins": ["StaffMeleeWearMixin", "TwoHandedAttackSpeedMixin"]
+  "mixins": ["StaffMeleeWearMixin", "StaffEntityInteractionMixin", "StaffMobUtilMixin", "StaffWandUtilMixin", "TwoHandedAttackSpeedMixin"],
+  "client": ["StaffInputMixin", "StaffClientPacketMixin"]
 }

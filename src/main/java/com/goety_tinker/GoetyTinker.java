@@ -43,6 +43,7 @@ public final class GoetyTinker {
         IEventBus bus = FMLJavaModLoadingContext.get().getModEventBus();
         ITEMS.register(bus);
         StaffMaterials.register(bus);
+        StaffInteractionNetwork.register();
         ModFluids.register(bus);
         StaffCoreRituals.register(bus);
     }
