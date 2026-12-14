@@ -1,6 +1,6 @@
 package com.goety_tinker.mixin;
 
-import com.Polarice3.Goety.common.entities.ally.illager.AbstractIllagerServant;
+import com.goety_tinker.tinkering.AmmoRecovery;
 import com.goety_tinker.tinkering.MobLongbow;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.entity.EntityType;
@@ -26,7 +26,13 @@ import slimeknights.tconstruct.tools.entity.ModifiableArrow;
    value = {ModifiableArrow.class},
    remap = false
 )
-public abstract class ModifiableArrowMobEffectsMixin extends AbstractArrow {
+public abstract class ModifiableArrowMobEffectsMixin extends AbstractArrow implements AmmoRecovery.Linked {
+   @Unique private boolean goety_tinker$capable;
+
+   public void goety_tinker$allowRecovery(boolean paid) {
+      this.reclaim = paid && this.goety_tinker$capable;
+      this.pickup = this.reclaim ? Pickup.ALLOWED : Pickup.DISALLOWED;
+   }
    @Unique
    private static final String GOETY_TINKER_RECLAIM = "goety_tinker:player_reclaim";
    @Shadow
@@ -47,11 +53,8 @@ public abstract class ModifiableArrowMobEffectsMixin extends AbstractArrow {
       allow = 1
    )
    private void goety_tinker$restrictReclaim(ItemStack ammo, LivingEntity shooter, CallbackInfoReturnable<IToolStackView> cir) {
-      boolean servantReclaim = shooter instanceof AbstractIllagerServant && (ammo.getTag() == null || !ammo.getTag().getBoolean("tic_infinity"));
-      this.reclaim = this.reclaim && (shooter instanceof Player || servantReclaim);
-      if (this.reclaim && servantReclaim) {
-         this.pickup = Pickup.ALLOWED;
-      }
+      this.goety_tinker$capable = this.reclaim;
+      if (!(shooter instanceof Player)) this.goety_tinker$allowRecovery(false);
 
    }
 

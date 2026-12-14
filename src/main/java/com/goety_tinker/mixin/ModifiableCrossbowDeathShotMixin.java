@@ -2,6 +2,10 @@ package com.goety_tinker.mixin;
 
 import com.goety_tinker.compat.ServantCrossbow;
 import com.goety_tinker.tinkering.DeathShot;
+import com.goety_tinker.tinkering.AmmoRecovery;
+import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
+import com.llamalad7.mixinextras.sugar.Share;
+import com.llamalad7.mixinextras.sugar.ref.LocalRef;
 import com.llamalad7.mixinextras.injector.v2.WrapWithCondition;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
@@ -32,11 +36,24 @@ public abstract class ModifiableCrossbowDeathShotMixin {
    @WrapOperation(method={"releaseUsing", "m_5551_"}, at=@At(value="INVOKE",
       target="Lslimeknights/tconstruct/library/modifiers/hook/ranged/BowAmmoModifierHook;consumeAmmo(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/entity/player/Player;Ljava/util/function/Predicate;)Lnet/minecraft/world/item/ItemStack;"), require=1, allow=1)
    private ItemStack goety_tinker$load(IToolStackView tool, ItemStack weapon, LivingEntity shooter,
-         net.minecraft.world.entity.player.Player player, java.util.function.Predicate<ItemStack> supported, Operation<ItemStack> original) {
+         net.minecraft.world.entity.player.Player player, java.util.function.Predicate<ItemStack> supported, Operation<ItemStack> original,
+         @Share("receipt") LocalRef<AmmoRecovery.Batch> receipt) {
       if (player == null && ServantCrossbow.loading(shooter, weapon)) {
-         return com.goety_tinker.tinkering.MobAmmo.load(tool, shooter, weapon, supported);
+         var batch = com.goety_tinker.tinkering.MobAmmo.load(tool, shooter, weapon, supported);
+         receipt.set(batch);
+         return batch.stack();
       }
       return original.call(tool, weapon, shooter, player, supported);
+   }
+
+   // The ammo hook cannot persist a receipt outside the item. Decorate only the loaded batch.
+   @ModifyExpressionValue(method={"releaseUsing", "m_5551_"}, at={
+      @At(value="INVOKE", target="Lnet/minecraft/world/item/ItemStack;save(Lnet/minecraft/nbt/CompoundTag;)Lnet/minecraft/nbt/CompoundTag;"),
+      @At(value="INVOKE", target="Lnet/minecraft/world/item/ItemStack;m_41739_(Lnet/minecraft/nbt/CompoundTag;)Lnet/minecraft/nbt/CompoundTag;")}, require=1, allow=1)
+   private CompoundTag goety_tinker$saveReceipt(CompoundTag tag, @Share("receipt") LocalRef<AmmoRecovery.Batch> receipt,
+         @Local(index=9) ItemStack loaded) {
+      var batch = receipt.get();
+      return batch != null && batch.stack() == loaded ? batch.save(tag) : tag;
    }
 
    @WrapWithCondition(
@@ -76,11 +93,13 @@ public abstract class ModifiableCrossbowDeathShotMixin {
       min = 1,
       max = 1
    )
-   private static AbstractArrow goety_tinker$deathShotDev(ArrowItem factory, Level level, ItemStack ammo, LivingEntity shooter, Operation<AbstractArrow> original, IToolStackView tool) {
+   private static AbstractArrow goety_tinker$deathShotDev(ArrowItem factory, Level level, ItemStack ammo, LivingEntity shooter, Operation<AbstractArrow> original, IToolStackView tool,
+         @Local(argsOnly=true) CompoundTag loaded, @Local(index=11) int center, @Local(index=12) int index) {
       if (shooter instanceof com.Polarice3.Goety.common.entities.ally.undead.skeleton.SunkenSkeletonServant sunken && ServantCrossbow.aiming(tool)) {
          return ServantCrossbow.harpoon(sunken, ammo, original.call(factory, level, ammo, shooter));
       }
-      return DeathShot.createArrow(factory, level, ammo, shooter, tool, () -> original.call(factory, level, ammo, shooter));
+      AbstractArrow arrow = DeathShot.createArrow(factory, level, ammo, shooter, tool, () -> original.call(factory, level, ammo, shooter));
+      return AmmoRecovery.loaded(arrow, loaded, ammo, index, center, shooter instanceof net.minecraft.world.entity.player.Player);
    }
 
    @WrapOperation(
@@ -97,11 +116,13 @@ public abstract class ModifiableCrossbowDeathShotMixin {
       min = 1,
       max = 1
    )
-   private static AbstractArrow goety_tinker$deathShotSrg(ArrowItem factory, Level level, ItemStack ammo, LivingEntity shooter, Operation<AbstractArrow> original, IToolStackView tool) {
+   private static AbstractArrow goety_tinker$deathShotSrg(ArrowItem factory, Level level, ItemStack ammo, LivingEntity shooter, Operation<AbstractArrow> original, IToolStackView tool,
+         @Local(argsOnly=true) CompoundTag loaded, @Local(index=11) int center, @Local(index=12) int index) {
       if (shooter instanceof com.Polarice3.Goety.common.entities.ally.undead.skeleton.SunkenSkeletonServant sunken && ServantCrossbow.aiming(tool)) {
          return ServantCrossbow.harpoon(sunken, ammo, original.call(factory, level, ammo, shooter));
       }
-      return DeathShot.createArrow(factory, level, ammo, shooter, tool, () -> original.call(factory, level, ammo, shooter));
+      AbstractArrow arrow = DeathShot.createArrow(factory, level, ammo, shooter, tool, () -> original.call(factory, level, ammo, shooter));
+      return AmmoRecovery.loaded(arrow, loaded, ammo, index, center, shooter instanceof net.minecraft.world.entity.player.Player);
    }
 
    // The mob callback already plays the launch sound. Do not duplicate it in the launcher.

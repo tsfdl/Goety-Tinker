@@ -15,7 +15,7 @@ import slimeknights.tconstruct.library.tools.item.ModifiableArrowItem;
 import slimeknights.tconstruct.library.tools.item.ranged.ModifiableLauncherItem;
 import slimeknights.tconstruct.library.tools.nbt.ToolStack;
 
-/** The caller owns the central projectile. Secondary arrows never create recoverable copies. */
+/** The caller owns the central projectile. Only debited secondary arrows can be recovered. */
 public final class MobVolley {
     private MobVolley() {}
 
@@ -37,13 +37,15 @@ public final class MobVolley {
 
     static int launch(LivingEntity owner, ToolStack bow, ItemStack ammo, AbstractArrow primary,
                       Vec3 direction, float velocity, float accuracy, double damage, byte pierce) {
+        int paid = AmmoRecovery.beginVolley(owner, ammo, primary);
         int count = ammo.getCount();
         if (count == 1 || !(ammo.getItem() instanceof ArrowItem factory)) return 1;
         int fired = 1;
         for (int i = 0; i < count; i++) {
             if (i == count / 2) continue;
             ItemStack copy = ammo.copyWithCount(1);
-            copy.getOrCreateTag().putBoolean("tic_infinity", true);
+            boolean recover = AmmoRecovery.eligible(i, count / 2, paid);
+            if (!recover) copy.getOrCreateTag().putBoolean("tic_infinity", true);
             AbstractArrow extra;
             if (primary instanceof com.Polarice3.Goety.common.entities.projectiles.Harpoon) {
                 extra = new com.Polarice3.Goety.common.entities.projectiles.Harpoon(owner.level(), owner);
@@ -89,6 +91,7 @@ public final class MobVolley {
                 ghost.goety_tinker$launchMaterialAmmo(owner,apply);
             } else apply.run();
             extra.pickup = AbstractArrow.Pickup.DISALLOWED;
+            if (recover && extra instanceof AmmoRecovery.Linked linked) linked.goety_tinker$allowRecovery(true);
             if (owner.level().addFreshEntity(extra)) fired++;
         }
         return fired;

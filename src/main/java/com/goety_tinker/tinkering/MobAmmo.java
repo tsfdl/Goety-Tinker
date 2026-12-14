@@ -13,7 +13,7 @@ import slimeknights.tconstruct.library.tools.nbt.IToolStackView;
 public final class MobAmmo {
     private MobAmmo() {}
 
-    public static ItemStack load(IToolStackView tool, LivingEntity mob, ItemStack weapon, Predicate<ItemStack> supported) {
+    public static AmmoRecovery.Batch load(IToolStackView tool, LivingEntity mob, ItemStack weapon, Predicate<ItemStack> supported) {
         ItemStack standard = skip(tool) ? ItemStack.EMPTY : mob.getProjectile(weapon);
         return supply(tool, mob, standard, supported, true);
     }
@@ -21,14 +21,13 @@ public final class MobAmmo {
     public static ItemStack draw(IToolStackView tool, LivingEntity mob, ItemStack standard) {
         var weapon = (ProjectileWeaponItem)tool.getItem();
         Predicate<ItemStack> supported = stack -> stack.getItem() instanceof ArrowItem && weapon.getAllSupportedProjectiles().test(stack);
-        ItemStack batch = supply(tool, mob, skip(tool) ? ItemStack.EMPTY : standard, supported, false);
-        // Native ranged attacks unconditionally dereference their arrow. Abort at our own attack boundary instead.
-        if (batch.isEmpty()) throw new EmptyDraw(mob);
-        return batch;
+        var batch = supply(tool, mob, skip(tool) ? ItemStack.EMPTY : standard, supported, false);
+        if (batch.stack().isEmpty()) throw new EmptyDraw(mob);
+        return AmmoRecovery.remember(mob, batch);
     }
 
     public static void attack(LivingEntity mob, Runnable action) {
-        try { action.run(); }
+        try { AmmoRecovery.attack(mob, action); }
         catch (EmptyDraw empty) { if (empty.owner != mob) throw empty; }
     }
 
@@ -41,8 +40,11 @@ public final class MobAmmo {
         return tool.getVolatileData().getBoolean(BowAmmoModifierHook.SKIP_INVENTORY_AMMO);
     }
 
-    private static ItemStack supply(IToolStackView tool, LivingEntity mob, ItemStack standard,
+    private static AmmoRecovery.Batch supply(IToolStackView tool, LivingEntity mob, ItemStack standard,
                                     Predicate<ItemStack> supported, boolean crossbow) {
+        int paid = 0;
+        ItemStack hand = ItemStack.EMPTY;
+        int before = 0;
         int wanted = BowAmmoModifierHook.getDesiredProjectiles(tool);
         ItemStack batch = ItemStack.EMPTY;
         Predicate<ItemStack> match = supported;
@@ -59,7 +61,11 @@ public final class MobAmmo {
                     ItemStack first = batch;
                     match = other -> ItemStack.isSameItemSameTags(first, other);
                 } else batch.grow(take);
+                int previous = found.getCount();
+                boolean quiver = provider instanceof slimeknights.tconstruct.tools.modules.ranged.BulkQuiverModule
+                        || provider instanceof slimeknights.tconstruct.tools.modules.ranged.TrickQuiverModule;
                 provider.shrinkAmmo(tool, entry, mob, found, take);
+                if (quiver && previous - found.getCount() == take && AmmoRecovery.finite(batch)) paid += take;
                 supplied = true;
                 break;
             }
@@ -68,9 +74,16 @@ public final class MobAmmo {
             // Vanilla crossbows split one main projectile. Bow costs belong to the native shooter.
             if (batch.isEmpty()) batch = standard.copyWithCount(wanted);
             else batch.setCount(wanted);
-            if (crossbow) standard.split(1);
+            boolean real = AmmoRecovery.held(mob, standard) && AmmoRecovery.finite(standard);
+            if (crossbow) {
+                ItemStack removed = standard.split(1);
+                if (real && removed.getCount() == 1) paid++;
+            } else if (real) {
+                hand = standard;
+                before = standard.getCount();
+            }
             break;
         }
-        return batch;
+        return new AmmoRecovery.Batch(batch, paid, hand, before);
     }
 }

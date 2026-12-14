@@ -1,6 +1,6 @@
 package com.goety_tinker.mixin;
 
-import com.Polarice3.Goety.common.entities.ally.illager.AbstractIllagerServant;
+import com.goety_tinker.tinkering.AmmoRecovery;
 import com.Polarice3.Goety.common.entities.projectiles.DeathArrow;
 import com.goety_tinker.tinkering.DeathArrowAmmo;
 import net.minecraft.nbt.CompoundTag;
@@ -48,7 +48,12 @@ import slimeknights.tconstruct.library.utils.Schedule;
    value = {DeathArrow.class},
    remap = false
 )
-public abstract class DeathArrowAmmoMixin extends Arrow implements DeathArrowAmmo, ReusableProjectile {
+public abstract class DeathArrowAmmoMixin extends Arrow implements DeathArrowAmmo, ReusableProjectile, AmmoRecovery.Linked {
+   public void goety_tinker$allowRecovery(boolean paid) {
+      if (this.goety_tinker$ammoTool == null) return;
+      this.goety_tinker$reclaim = paid && ModifierUtil.checkVolatileFlag(this.goety_tinker$ammo, IndestructibleItemEntity.INDESTRUCTIBLE_ENTITY);
+      this.pickup = this.goety_tinker$reclaim ? Pickup.ALLOWED : Pickup.DISALLOWED;
+   }
    @Unique
    private static final String GOETY_TINKER_AMMO = "goety_tinker:arrow_ammo";
    @Unique
@@ -82,11 +87,8 @@ public abstract class DeathArrowAmmoMixin extends Arrow implements DeathArrowAmm
    }
 
    public void goety_tinker$bindAmmo(ItemStack ammo, LivingEntity shooter) {
-      boolean servantReclaim = shooter instanceof AbstractIllagerServant && (ammo.getTag() == null || !ammo.getTag().getBoolean("tic_infinity"));
-      this.goety_tinker$setAmmo(ammo.copyWithCount(1), shooter instanceof Player || servantReclaim);
-      if (this.goety_tinker$reclaim && servantReclaim) {
-         this.pickup = Pickup.ALLOWED;
-      }
+      this.goety_tinker$setAmmo(ammo.copyWithCount(1), shooter instanceof Player);
+      if (!(shooter instanceof Player)) this.pickup = Pickup.DISALLOWED;
 
       EntityModifierCapability.getCapability(this).addModifiers(this.goety_tinker$ammoTool.getModifiers());
       this.setBaseDamage((double)ConditionalStatModifierHook.getModifiedStat(this.goety_tinker$ammoTool, shooter, ToolStats.PROJECTILE_DAMAGE));
