@@ -1,0 +1,104 @@
+{
+  "mappings": {
+    "com/goety_tinker/mixin/AbstractSkeletonLongbowMixin": {
+      "reassessWeaponGoal()V": "Lnet/minecraft/world/entity/monster/AbstractSkeleton;m_32164_()V",
+      "Lnet/minecraft/world/entity/monster/AbstractSkeleton;getArrow(Lnet/minecraft/world/item/ItemStack;F)Lnet/minecraft/world/entity/projectile/AbstractArrow;": "Lnet/minecraft/world/entity/monster/AbstractSkeleton;m_7932_(Lnet/minecraft/world/item/ItemStack;F)Lnet/minecraft/world/entity/projectile/AbstractArrow;",
+      "canFireProjectileWeapon": "Lnet/minecraft/world/entity/monster/AbstractSkeleton;m_5886_(Lnet/minecraft/world/item/ProjectileWeaponItem;)Z",
+      "getArrow": "Lnet/minecraft/world/entity/monster/AbstractSkeleton;m_7932_(Lnet/minecraft/world/item/ItemStack;F)Lnet/minecraft/world/entity/projectile/AbstractArrow;",
+      "Lnet/minecraft/world/entity/projectile/AbstractArrow;shoot(DDDFF)V": "Lnet/minecraft/world/entity/projectile/AbstractArrow;m_6686_(DDDFF)V",
+      "Lnet/minecraft/world/item/ItemStack;is(Lnet/minecraft/world/item/Item;)Z": "Lnet/minecraft/world/item/ItemStack;m_150930_(Lnet/minecraft/world/item/Item;)Z",
+      "performRangedAttack": "Lnet/minecraft/world/entity/monster/AbstractSkeleton;m_6504_(Lnet/minecraft/world/entity/LivingEntity;F)V",
+      "Lnet/minecraft/world/entity/projectile/ProjectileUtil;getMobArrow(Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/item/ItemStack;F)Lnet/minecraft/world/entity/projectile/AbstractArrow;": "Lnet/minecraft/world/entity/projectile/ProjectileUtil;m_37300_(Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/item/ItemStack;F)Lnet/minecraft/world/entity/projectile/AbstractArrow;"
+    },
+    "com/goety_tinker/mixin/RangedBowAttackGoalLongbowMixin": {
+      "Lnet/minecraft/world/entity/Mob;getTicksUsingItem()I": "Lnet/minecraft/world/entity/Mob;m_21252_()I",
+      "Lnet/minecraft/world/entity/Mob;stopUsingItem()V": "Lnet/minecraft/world/entity/Mob;m_5810_()V",
+      "Lnet/minecraft/world/entity/monster/RangedAttackMob;performRangedAttack(Lnet/minecraft/world/entity/LivingEntity;F)V": "Lnet/minecraft/world/entity/monster/RangedAttackMob;m_6504_(Lnet/minecraft/world/entity/LivingEntity;F)V",
+      "Lnet/minecraft/world/entity/Mob;startUsingItem(Lnet/minecraft/world/InteractionHand;)V": "Lnet/minecraft/world/entity/Mob;m_6672_(Lnet/minecraft/world/InteractionHand;)V",
+      "isHoldingBow()Z": "Lnet/minecraft/world/entity/ai/goal/RangedBowAttackGoal;m_25803_()Z",
+      "tick()V": "Lnet/minecraft/world/entity/ai/goal/RangedBowAttackGoal;m_8037_()V"
+    },
+    "com/goety_tinker/mixin/DeathArrowAmmoAbstractArrowMixin": {
+      "Lnet/minecraft/world/entity/projectile/Projectile;shoot(DDDFF)V": "Lnet/minecraft/world/entity/projectile/Projectile;m_6686_(DDDFF)V",
+      "shoot(DDDFF)V": "Lnet/minecraft/world/entity/projectile/AbstractArrow;m_6686_(DDDFF)V",
+      "findHitEntity(Lnet/minecraft/world/phys/Vec3;Lnet/minecraft/world/phys/Vec3;)Lnet/minecraft/world/phys/EntityHitResult;": "Lnet/minecraft/world/entity/projectile/AbstractArrow;m_6351_(Lnet/minecraft/world/phys/Vec3;Lnet/minecraft/world/phys/Vec3;)Lnet/minecraft/world/phys/EntityHitResult;",
+      "Lnet/minecraft/world/entity/projectile/AbstractArrow;discard()V": "Lnet/minecraft/world/entity/projectile/AbstractArrow;m_146870_()V",
+      "tickDespawn()V": "Lnet/minecraft/world/entity/projectile/AbstractArrow;m_6901_()V",
+      "onHitEntity(Lnet/minecraft/world/phys/EntityHitResult;)V": "Lnet/minecraft/world/entity/projectile/AbstractArrow;m_5790_(Lnet/minecraft/world/phys/EntityHitResult;)V",
+      "getWaterInertia()F": "Lnet/minecraft/world/entity/projectile/AbstractArrow;m_6882_()F"
+    },
+    "com/goety_tinker/mixin/IllusionerLongbowMixin": {
+      "Lnet/minecraft/world/entity/projectile/AbstractArrow;shoot(DDDFF)V": "Lnet/minecraft/world/entity/projectile/AbstractArrow;m_6686_(DDDFF)V",
+      "performRangedAttack": "Lnet/minecraft/world/entity/monster/Illusioner;m_6504_(Lnet/minecraft/world/entity/LivingEntity;F)V",
+      "Lnet/minecraft/world/entity/projectile/ProjectileUtil;getMobArrow(Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/item/ItemStack;F)Lnet/minecraft/world/entity/projectile/AbstractArrow;": "Lnet/minecraft/world/entity/projectile/ProjectileUtil;m_37300_(Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/item/ItemStack;F)Lnet/minecraft/world/entity/projectile/AbstractArrow;"
+    },
+    "com/goety_tinker/mixin/DeathArrowAmmoArrowMixin": {
+      "readAdditionalSaveData(Lnet/minecraft/nbt/CompoundTag;)V": "Lnet/minecraft/world/entity/projectile/Arrow;m_7378_(Lnet/minecraft/nbt/CompoundTag;)V",
+      "defineSynchedData()V": "Lnet/minecraft/world/entity/projectile/Arrow;m_8097_()V",
+      "getPickupItem()Lnet/minecraft/world/item/ItemStack;": "Lnet/minecraft/world/entity/projectile/Arrow;m_7941_()Lnet/minecraft/world/item/ItemStack;",
+      "addAdditionalSaveData(Lnet/minecraft/nbt/CompoundTag;)V": "Lnet/minecraft/world/entity/projectile/Arrow;m_7380_(Lnet/minecraft/nbt/CompoundTag;)V"
+    },
+    "com/goety_tinker/mixin/MobArrowLaunchMixin": {
+      "shoot": "Lnet/minecraft/world/entity/projectile/AbstractArrow;m_6686_(DDDFF)V"
+    },
+    "com/goety_tinker/mixin/MobArrowFactoryMixin": {
+      "getMobArrow": "Lnet/minecraft/world/entity/projectile/ProjectileUtil;m_37300_(Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/item/ItemStack;F)Lnet/minecraft/world/entity/projectile/AbstractArrow;"
+    },
+    "com/goety_tinker/mixin/CrossbowRangeMixin": {
+      "isWithinAttackRange": "Lnet/minecraft/world/entity/ai/behavior/BehaviorUtils;m_22632_(Lnet/minecraft/world/entity/Mob;Lnet/minecraft/world/entity/LivingEntity;I)Z",
+      "Lnet/minecraft/world/entity/Mob;canFireProjectileWeapon(Lnet/minecraft/world/item/ProjectileWeaponItem;)Z": "Lnet/minecraft/world/entity/Mob;m_5886_(Lnet/minecraft/world/item/ProjectileWeaponItem;)Z"
+    }
+  },
+  "data": {
+    "searge": {
+      "com/goety_tinker/mixin/AbstractSkeletonLongbowMixin": {
+        "reassessWeaponGoal()V": "Lnet/minecraft/world/entity/monster/AbstractSkeleton;m_32164_()V",
+        "Lnet/minecraft/world/entity/monster/AbstractSkeleton;getArrow(Lnet/minecraft/world/item/ItemStack;F)Lnet/minecraft/world/entity/projectile/AbstractArrow;": "Lnet/minecraft/world/entity/monster/AbstractSkeleton;m_7932_(Lnet/minecraft/world/item/ItemStack;F)Lnet/minecraft/world/entity/projectile/AbstractArrow;",
+        "canFireProjectileWeapon": "Lnet/minecraft/world/entity/monster/AbstractSkeleton;m_5886_(Lnet/minecraft/world/item/ProjectileWeaponItem;)Z",
+        "getArrow": "Lnet/minecraft/world/entity/monster/AbstractSkeleton;m_7932_(Lnet/minecraft/world/item/ItemStack;F)Lnet/minecraft/world/entity/projectile/AbstractArrow;",
+        "Lnet/minecraft/world/entity/projectile/AbstractArrow;shoot(DDDFF)V": "Lnet/minecraft/world/entity/projectile/AbstractArrow;m_6686_(DDDFF)V",
+        "Lnet/minecraft/world/item/ItemStack;is(Lnet/minecraft/world/item/Item;)Z": "Lnet/minecraft/world/item/ItemStack;m_150930_(Lnet/minecraft/world/item/Item;)Z",
+        "performRangedAttack": "Lnet/minecraft/world/entity/monster/AbstractSkeleton;m_6504_(Lnet/minecraft/world/entity/LivingEntity;F)V",
+        "Lnet/minecraft/world/entity/projectile/ProjectileUtil;getMobArrow(Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/item/ItemStack;F)Lnet/minecraft/world/entity/projectile/AbstractArrow;": "Lnet/minecraft/world/entity/projectile/ProjectileUtil;m_37300_(Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/item/ItemStack;F)Lnet/minecraft/world/entity/projectile/AbstractArrow;"
+      },
+      "com/goety_tinker/mixin/RangedBowAttackGoalLongbowMixin": {
+        "Lnet/minecraft/world/entity/Mob;getTicksUsingItem()I": "Lnet/minecraft/world/entity/Mob;m_21252_()I",
+        "Lnet/minecraft/world/entity/Mob;stopUsingItem()V": "Lnet/minecraft/world/entity/Mob;m_5810_()V",
+        "Lnet/minecraft/world/entity/monster/RangedAttackMob;performRangedAttack(Lnet/minecraft/world/entity/LivingEntity;F)V": "Lnet/minecraft/world/entity/monster/RangedAttackMob;m_6504_(Lnet/minecraft/world/entity/LivingEntity;F)V",
+        "Lnet/minecraft/world/entity/Mob;startUsingItem(Lnet/minecraft/world/InteractionHand;)V": "Lnet/minecraft/world/entity/Mob;m_6672_(Lnet/minecraft/world/InteractionHand;)V",
+        "isHoldingBow()Z": "Lnet/minecraft/world/entity/ai/goal/RangedBowAttackGoal;m_25803_()Z",
+        "tick()V": "Lnet/minecraft/world/entity/ai/goal/RangedBowAttackGoal;m_8037_()V"
+      },
+      "com/goety_tinker/mixin/DeathArrowAmmoAbstractArrowMixin": {
+        "Lnet/minecraft/world/entity/projectile/Projectile;shoot(DDDFF)V": "Lnet/minecraft/world/entity/projectile/Projectile;m_6686_(DDDFF)V",
+        "shoot(DDDFF)V": "Lnet/minecraft/world/entity/projectile/AbstractArrow;m_6686_(DDDFF)V",
+        "findHitEntity(Lnet/minecraft/world/phys/Vec3;Lnet/minecraft/world/phys/Vec3;)Lnet/minecraft/world/phys/EntityHitResult;": "Lnet/minecraft/world/entity/projectile/AbstractArrow;m_6351_(Lnet/minecraft/world/phys/Vec3;Lnet/minecraft/world/phys/Vec3;)Lnet/minecraft/world/phys/EntityHitResult;",
+        "Lnet/minecraft/world/entity/projectile/AbstractArrow;discard()V": "Lnet/minecraft/world/entity/projectile/AbstractArrow;m_146870_()V",
+        "tickDespawn()V": "Lnet/minecraft/world/entity/projectile/AbstractArrow;m_6901_()V",
+        "onHitEntity(Lnet/minecraft/world/phys/EntityHitResult;)V": "Lnet/minecraft/world/entity/projectile/AbstractArrow;m_5790_(Lnet/minecraft/world/phys/EntityHitResult;)V",
+        "getWaterInertia()F": "Lnet/minecraft/world/entity/projectile/AbstractArrow;m_6882_()F"
+      },
+      "com/goety_tinker/mixin/IllusionerLongbowMixin": {
+        "Lnet/minecraft/world/entity/projectile/AbstractArrow;shoot(DDDFF)V": "Lnet/minecraft/world/entity/projectile/AbstractArrow;m_6686_(DDDFF)V",
+        "performRangedAttack": "Lnet/minecraft/world/entity/monster/Illusioner;m_6504_(Lnet/minecraft/world/entity/LivingEntity;F)V",
+        "Lnet/minecraft/world/entity/projectile/ProjectileUtil;getMobArrow(Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/item/ItemStack;F)Lnet/minecraft/world/entity/projectile/AbstractArrow;": "Lnet/minecraft/world/entity/projectile/ProjectileUtil;m_37300_(Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/item/ItemStack;F)Lnet/minecraft/world/entity/projectile/AbstractArrow;"
+      },
+      "com/goety_tinker/mixin/DeathArrowAmmoArrowMixin": {
+        "readAdditionalSaveData(Lnet/minecraft/nbt/CompoundTag;)V": "Lnet/minecraft/world/entity/projectile/Arrow;m_7378_(Lnet/minecraft/nbt/CompoundTag;)V",
+        "defineSynchedData()V": "Lnet/minecraft/world/entity/projectile/Arrow;m_8097_()V",
+        "getPickupItem()Lnet/minecraft/world/item/ItemStack;": "Lnet/minecraft/world/entity/projectile/Arrow;m_7941_()Lnet/minecraft/world/item/ItemStack;",
+        "addAdditionalSaveData(Lnet/minecraft/nbt/CompoundTag;)V": "Lnet/minecraft/world/entity/projectile/Arrow;m_7380_(Lnet/minecraft/nbt/CompoundTag;)V"
+      },
+      "com/goety_tinker/mixin/MobArrowLaunchMixin": {
+        "shoot": "Lnet/minecraft/world/entity/projectile/AbstractArrow;m_6686_(DDDFF)V"
+      },
+      "com/goety_tinker/mixin/MobArrowFactoryMixin": {
+        "getMobArrow": "Lnet/minecraft/world/entity/projectile/ProjectileUtil;m_37300_(Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/item/ItemStack;F)Lnet/minecraft/world/entity/projectile/AbstractArrow;"
+      },
+      "com/goety_tinker/mixin/CrossbowRangeMixin": {
+        "isWithinAttackRange": "Lnet/minecraft/world/entity/ai/behavior/BehaviorUtils;m_22632_(Lnet/minecraft/world/entity/Mob;Lnet/minecraft/world/entity/LivingEntity;I)Z",
+        "Lnet/minecraft/world/entity/Mob;canFireProjectileWeapon(Lnet/minecraft/world/item/ProjectileWeaponItem;)Z": "Lnet/minecraft/world/entity/Mob;m_5886_(Lnet/minecraft/world/item/ProjectileWeaponItem;)Z"
+      }
+    }
+  }
+}

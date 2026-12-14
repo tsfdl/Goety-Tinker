@@ -6,7 +6,45 @@
   "mixinextras": {
     "minVersion": "0.5.5"
   },
-  "mixins": ["StaffMeleeWearMixin", "StaffEntityInteractionMixin", "StaffMobUtilMixin", "StaffWandUtilMixin", "TwoHandedAttackSpeedMixin",
-    "CircleWeaponAttackMixin", "CircleAttackDamageMixin", "DarkScytheSweepDamageMixin"],
-  "client": ["StaffInputMixin", "StaffClientPacketMixin"]
+  "mixins": [
+    "StaffMeleeWearMixin",
+    "StaffEntityInteractionMixin",
+    "StaffMobUtilMixin",
+    "StaffWandUtilMixin",
+    "TwoHandedAttackSpeedMixin",
+    "CircleWeaponAttackMixin",
+    "CircleAttackDamageMixin",
+    "DarkScytheSweepDamageMixin",
+    "AbstractSkeletonLongbowMixin",
+    "AbstractSkeletonServantLongbowMixin",
+    "ApostleBowGoalMixin",
+    "ApostleLongbowMixin",
+    "BackawayCrossbowGoalAmmoMixin",
+    "CreatureBowAttackGoalLongbowMixin",
+    "CrossbowRangeMixin",
+    "DeathArrowAmmoAbstractArrowMixin",
+    "DeathArrowAmmoArrowMixin",
+    "DeathArrowAmmoMixin",
+    "DeathArrowPierceMixin",
+    "DeathArrowPunchMixin",
+    "GhostArrowMaterialAmmoMixin",
+    "IconoclastLongbowMixin",
+    "IllusionerLongbowMixin",
+    "MixedRangedGoalMixin",
+    "SunkenLongbowMixin",
+    "MobArrowFactoryMixin",
+    "MobArrowLaunchMixin",
+    "ModifiableArrowMobEffectsMixin",
+    "ModifiableBowDeathShotMixin",
+    "ModifiableCrossbowDeathShotMixin",
+    "PillagerServantCrossbowMixin",
+    "RangedBowAttackGoalLongbowMixin",
+    "ServantCrossbowAttackMixin",
+    "ServantCrossbowGoalsMixin"
+  ],
+  "client": [
+    "StaffInputMixin",
+    "StaffClientPacketMixin"
+  ],
+  "refmap": "goety_tinker.ranged.refmap.json"
 }
