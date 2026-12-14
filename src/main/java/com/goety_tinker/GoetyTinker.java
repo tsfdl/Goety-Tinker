@@ -44,6 +44,7 @@ public final class GoetyTinker {
         ITEMS.register(bus);
         StaffMaterials.register(bus);
         StaffInteractionNetwork.register();
+        ModEffects.EFFECTS.register(bus);
         ModFluids.register(bus);
         StaffCoreRituals.register(bus);
         bus.addListener(HammerAttackModule::register);

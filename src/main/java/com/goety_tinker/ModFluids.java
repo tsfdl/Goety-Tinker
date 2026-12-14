@@ -1,6 +1,15 @@
 package com.goety_tinker;
 
+import net.minecraft.core.BlockPos;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.world.effect.MobEffect;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.LiquidBlock;
+import net.minecraft.world.level.block.state.BlockState;
+import java.util.function.Supplier;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.pathfinder.BlockPathTypes;
 import net.minecraftforge.common.SoundActions;
@@ -52,7 +61,26 @@ final class ModFluids {
         if (glowingType) {
             properties.lightLevel(blockLight);
         }
-        add(id, properties, mapColor, blockLight).flowing();
+        Supplier<MobEffect> effect = switch (name) {
+            case "mystic" -> ModEffects.MYSTIC_POWER;
+            case "magic_emerald" -> ModEffects.SOUL_GATHERING;
+            default -> null;
+        };
+        if (effect == null) {
+            add(id, properties, mapColor, blockLight).flowing();
+            return;
+        }
+        FLUIDS.register(id).type(properties).block(fluid ->
+                new LiquidBlock(fluid, FluidDeferredRegister.createProperties(mapColor, blockLight)) {
+                    @Override
+                    public void entityInside(BlockState state, Level level, BlockPos pos, Entity entity) {
+                        super.entityInside(state, level, pos, entity);
+                        if (!level.isClientSide && entity instanceof LivingEntity living
+                                && living.getFluidTypeHeight(getFluid().getFluidType()) > 0) {
+                            living.addEffect(new MobEffectInstance(effect.get(), 60));
+                        }
+                    }
+                }).bucket().commonTag().flowing();
     }
 
     private static void cold(String id, MapColor mapColor) {
