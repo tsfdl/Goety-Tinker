@@ -30,6 +30,7 @@
     "GhostArrowMaterialAmmoMixin",
     "IconoclastLongbowMixin",
     "IllusionerLongbowMixin",
+    "MagicSwordHitMixin",
     "MixedRangedGoalMixin",
     "SunkenLongbowMixin",
     "MobArrowFactoryMixin",
