@@ -7,6 +7,7 @@
     "minVersion": "0.5.5"
   },
   "mixins": [
+    "SunlightRefusalMixin",
     "StaffMeleeWearMixin",
     "StaffEntityInteractionMixin",
     "StaffMobUtilMixin",

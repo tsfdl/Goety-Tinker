@@ -62,6 +62,7 @@ final class ModFluids {
             properties.lightLevel(blockLight);
         }
         Supplier<MobEffect> effect = switch (name) {
+            case "heart_of_the_night" -> ModEffects.SUNLIGHT_REFUSAL;
             case "mystic" -> ModEffects.MYSTIC_POWER;
             case "magic_emerald" -> ModEffects.SOUL_GATHERING;
             default -> null;
@@ -77,7 +78,11 @@ final class ModFluids {
                         super.entityInside(state, level, pos, entity);
                         if (!level.isClientSide && entity instanceof LivingEntity living
                                 && living.getFluidTypeHeight(getFluid().getFluidType()) > 0) {
-                            living.addEffect(new MobEffectInstance(effect.get(), 60));
+                            if (effect == ModEffects.SUNLIGHT_REFUSAL) {
+                                HeartOfNightFluidEffect.grant(living, 60);
+                            } else {
+                                living.addEffect(new MobEffectInstance(effect.get(), 60));
+                            }
                         }
                     }
                 }).bucket().commonTag().flowing();

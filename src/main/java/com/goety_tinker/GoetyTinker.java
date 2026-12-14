@@ -46,6 +46,7 @@ public final class GoetyTinker {
         StaffInteractionNetwork.register();
         ModEffects.EFFECTS.register(bus);
         ModFluids.register(bus);
+        bus.addListener(HeartOfNightFluidEffect::register);
         StaffCoreRituals.register(bus);
         bus.addListener(HammerAttackModule::register);
         bus.addListener(ScytheAttackModule::register);
