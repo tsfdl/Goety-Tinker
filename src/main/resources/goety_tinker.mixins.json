@@ -44,7 +44,13 @@
   ],
   "client": [
     "StaffInputMixin",
-    "StaffClientPacketMixin"
+    "StaffClientPacketMixin",
+    "SkeletonBowPoseMixin",
+    "OwnedSkeletonPoseMixin",
+    "MobCrossbowPoseMixin",
+    "HauntedArmorPoseMixin",
+    "MobCrossbowChargeMixin",
+    "MobChargePropertyMixin"
   ],
   "refmap": "goety_tinker.ranged.refmap.json"
 }
