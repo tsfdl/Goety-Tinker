@@ -17,6 +17,9 @@
     "DarkScytheSweepDamageMixin",
     "AbstractSkeletonLongbowMixin",
     "AbstractSkeletonServantLongbowMixin",
+    "AbstractSkeletonServantMeleeWeaponMixin",
+    "ZombieServantMeleeWeaponMixin",
+    "MaverickServantMeleeWeaponMixin",
     "ApostleBowGoalMixin",
     "ApostleLongbowMixin",
     "BackawayCrossbowGoalAmmoMixin",
@@ -44,6 +47,7 @@
     "ServantCrossbowGoalsMixin"
   ],
   "client": [
+    "HierarchicalArmorLayerMixin",
     "StaffInputMixin",
     "StaffClientPacketMixin",
     "SkeletonBowPoseMixin",
