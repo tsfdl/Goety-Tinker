@@ -3,6 +3,13 @@ package com.goety_tinker;
 import com.google.gson.Gson;
 import com.google.gson.JsonElement;
 import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.math.Axis;
+import net.minecraft.client.model.HumanoidModel;
+import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.HumanoidArm;
+import net.minecraft.world.item.UseAnim;
+import slimeknights.tconstruct.library.modifiers.ModifierEntry;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.level.LevelEvent;
 import net.minecraft.client.Minecraft;
@@ -137,6 +144,32 @@ public final class StaffClientModels {
     static IClientItemExtensions staffExtension() {
         return new ModifiableItemClientExtension() {
             @Override public BlockEntityWithoutLevelRenderer getCustomRenderer() { return HeadRenderer.INSTANCE; }
+
+            private boolean isBlocking(ItemStack stack) {
+                return stack.getItem() instanceof StaffItem
+                        && StaffInteraction.activeModifier(ToolStack.from(stack)) != ModifierEntry.EMPTY
+                        && stack.getUseAnimation() == UseAnim.BLOCK;
+            }
+
+            @Override
+            public HumanoidModel.ArmPose getArmPose(LivingEntity entity, InteractionHand hand, ItemStack stack) {
+                return isBlocking(stack) ? HumanoidModel.ArmPose.BLOCK : super.getArmPose(entity, hand, stack);
+            }
+
+            @Override
+            public boolean applyForgeHandTransform(PoseStack pose, LocalPlayer player, HumanoidArm arm, ItemStack stack,
+                                                   float partialTick, float equipProgress, float swingProgress) {
+                boolean handled = super.applyForgeHandTransform(pose, player, arm, stack, partialTick, equipProgress, swingProgress);
+                // Tinkers also handles ordinary swings; only offset the hand actively blocking with this staff.
+                InteractionHand hand = arm == player.getMainArm() ? InteractionHand.MAIN_HAND : InteractionHand.OFF_HAND;
+                if (handled && player.isUsingItem() && player.getUseItemRemainingTicks() > 0
+                        && player.getUsedItemHand() == hand && player.getUseItem() == stack && isBlocking(stack)) {
+                    float side = arm == HumanoidArm.RIGHT ? 1.0F : -1.0F;
+                    pose.translate(side * -0.3125F, 0.125F, 0.0F);
+                    pose.mulPose(Axis.ZP.rotationDegrees(side * 20.0F));
+                }
+                return handled;
+            }
         };
     }
 
