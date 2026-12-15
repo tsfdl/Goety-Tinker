@@ -1,0 +1,12 @@
+{
+  "type": "mantle:empty_item",
+  "fluid": {
+    "amount": 250,
+    "tag": "forge:unholy_blood"
+  },
+  "input": {
+    "type": "forge:nbt",
+    "item": "goety:unholy_blood"
+  },
+  "result": "minecraft:glass_bottle"
+}

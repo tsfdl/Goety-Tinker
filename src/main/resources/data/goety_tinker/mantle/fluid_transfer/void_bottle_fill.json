@@ -1,0 +1,11 @@
+{
+  "type": "mantle:fill_item",
+  "fluid": {
+    "amount": 250,
+    "tag": "forge:void"
+  },
+  "input": {
+    "item": "minecraft:glass_bottle"
+  },
+  "result": "goety:void_bottle"
+}

@@ -1,0 +1,11 @@
+{
+  "type": "mantle:fill_item",
+  "fluid": {
+    "amount": 250,
+    "tag": "forge:undeath_potion"
+  },
+  "input": {
+    "item": "minecraft:glass_bottle"
+  },
+  "result": "goety:undeath_potion"
+}
