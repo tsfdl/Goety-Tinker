@@ -1,5 +1,10 @@
 {
   "mappings": {
+    "com/goety_tinker/mixin/DeathLootSeveringMixin": {
+      "dropFromLootTable": "Lnet/minecraft/world/entity/LivingEntity;m_7625_(Lnet/minecraft/world/damagesource/DamageSource;Z)V",
+      "Lnet/minecraft/world/level/storage/loot/LootTable;getRandomItems(Lnet/minecraft/world/level/storage/loot/LootParams;JLjava/util/function/Consumer;)V": "Lnet/minecraft/world/level/storage/loot/LootTable;m_287276_(Lnet/minecraft/world/level/storage/loot/LootParams;JLjava/util/function/Consumer;)V",
+      "dropAllDeathLoot": "Lnet/minecraft/world/entity/LivingEntity;m_6668_(Lnet/minecraft/world/damagesource/DamageSource;)V"
+    },
     "com/goety_tinker/mixin/HellfireProtectionMixin": {
       "Lnet/minecraft/world/item/enchantment/Enchantment;getDamageProtection(ILnet/minecraft/world/damagesource/DamageSource;)I": "Lnet/minecraft/world/item/enchantment/Enchantment;m_7205_(ILnet/minecraft/world/damagesource/DamageSource;)I",
       "Lnet/minecraft/world/damagesource/CombatRules;getDamageAfterMagicAbsorb(FF)F": "Lnet/minecraft/world/damagesource/CombatRules;m_19269_(FF)F"
@@ -55,6 +60,11 @@
   },
   "data": {
     "searge": {
+      "com/goety_tinker/mixin/DeathLootSeveringMixin": {
+        "dropFromLootTable": "Lnet/minecraft/world/entity/LivingEntity;m_7625_(Lnet/minecraft/world/damagesource/DamageSource;Z)V",
+        "Lnet/minecraft/world/level/storage/loot/LootTable;getRandomItems(Lnet/minecraft/world/level/storage/loot/LootParams;JLjava/util/function/Consumer;)V": "Lnet/minecraft/world/level/storage/loot/LootTable;m_287276_(Lnet/minecraft/world/level/storage/loot/LootParams;JLjava/util/function/Consumer;)V",
+        "dropAllDeathLoot": "Lnet/minecraft/world/entity/LivingEntity;m_6668_(Lnet/minecraft/world/damagesource/DamageSource;)V"
+      },
       "com/goety_tinker/mixin/HellfireProtectionMixin": {
         "Lnet/minecraft/world/item/enchantment/Enchantment;getDamageProtection(ILnet/minecraft/world/damagesource/DamageSource;)I": "Lnet/minecraft/world/item/enchantment/Enchantment;m_7205_(ILnet/minecraft/world/damagesource/DamageSource;)I",
         "Lnet/minecraft/world/damagesource/CombatRules;getDamageAfterMagicAbsorb(FF)F": "Lnet/minecraft/world/damagesource/CombatRules;m_19269_(FF)F"

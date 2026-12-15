@@ -7,6 +7,10 @@
     "minVersion": "0.5.5"
   },
   "mixins": [
+    "DeathLootSeveringMixin",
+    "SeveringModuleMixin",
+    "GoetyTallSkullSeveringMixin",
+    "GoetyGolemSeveringMixin",
     "SunlightRefusalMixin",
     "StaffMeleeWearMixin",
     "StaffEntityInteractionMixin",
