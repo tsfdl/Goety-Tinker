@@ -11,6 +11,8 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyArg;
 import org.spongepowered.asm.mixin.injection.Slice;
 import slimeknights.tconstruct.library.modifiers.ModifierHooks;
+import slimeknights.tconstruct.library.modifiers.hook.armor.ProtectionModifierHook;
+import slimeknights.tconstruct.library.modifiers.modules.build.EnchantmentModule;
 import slimeknights.tconstruct.library.tools.context.EquipmentContext;
 import slimeknights.tconstruct.tools.data.ModifierIds;
 
@@ -35,8 +37,14 @@ public abstract class HellfireProtectionMixin {
         for (var entry : equipment.iterateTools()) {
             var modifier = entry.modifier();
             if (ModifierIds.fireProtection.equals(modifier.getId())) {
-                points = modifier.getHook(ModifierHooks.PROTECTION).getProtectionModifier(
-                    entry.tool(), modifier, equipment, entry.slot(), fire, points);
+                // 巫法未计入虚拟附魔，不能再扣除它。其余模块按 AllMerger 的原顺序传递累计值。
+                ProtectionModifierHook hook = modifier.getHook(ModifierHooks.PROTECTION);
+                var modules = hook instanceof ProtectionModifierHook.AllMerger merger
+                    ? merger.modules() : java.util.List.of(hook);
+                for (var module : modules) {
+                    if (module instanceof EnchantmentModule.Protection) continue;
+                    points = module.getProtectionModifier(entry.tool(), modifier, equipment, entry.slot(), fire, points);
+                }
             }
         }
         shared.set(points);
