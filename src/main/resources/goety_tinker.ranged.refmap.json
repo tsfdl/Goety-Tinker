@@ -1,5 +1,9 @@
 {
   "mappings": {
+    "com/goety_tinker/mixin/HellfireProtectionMixin": {
+      "Lnet/minecraft/world/item/enchantment/Enchantment;getDamageProtection(ILnet/minecraft/world/damagesource/DamageSource;)I": "Lnet/minecraft/world/item/enchantment/Enchantment;m_7205_(ILnet/minecraft/world/damagesource/DamageSource;)I",
+      "Lnet/minecraft/world/damagesource/CombatRules;getDamageAfterMagicAbsorb(FF)F": "Lnet/minecraft/world/damagesource/CombatRules;m_19269_(FF)F"
+    },
     "com/goety_tinker/mixin/AbstractSkeletonLongbowMixin": {
       "reassessWeaponGoal()V": "Lnet/minecraft/world/entity/monster/AbstractSkeleton;m_32164_()V",
       "Lnet/minecraft/world/entity/monster/AbstractSkeleton;getArrow(Lnet/minecraft/world/item/ItemStack;F)Lnet/minecraft/world/entity/projectile/AbstractArrow;": "Lnet/minecraft/world/entity/monster/AbstractSkeleton;m_7932_(Lnet/minecraft/world/item/ItemStack;F)Lnet/minecraft/world/entity/projectile/AbstractArrow;",
@@ -51,6 +55,10 @@
   },
   "data": {
     "searge": {
+      "com/goety_tinker/mixin/HellfireProtectionMixin": {
+        "Lnet/minecraft/world/item/enchantment/Enchantment;getDamageProtection(ILnet/minecraft/world/damagesource/DamageSource;)I": "Lnet/minecraft/world/item/enchantment/Enchantment;m_7205_(ILnet/minecraft/world/damagesource/DamageSource;)I",
+        "Lnet/minecraft/world/damagesource/CombatRules;getDamageAfterMagicAbsorb(FF)F": "Lnet/minecraft/world/damagesource/CombatRules;m_19269_(FF)F"
+      },
       "com/goety_tinker/mixin/AbstractSkeletonLongbowMixin": {
         "reassessWeaponGoal()V": "Lnet/minecraft/world/entity/monster/AbstractSkeleton;m_32164_()V",
         "Lnet/minecraft/world/entity/monster/AbstractSkeleton;getArrow(Lnet/minecraft/world/item/ItemStack;F)Lnet/minecraft/world/entity/projectile/AbstractArrow;": "Lnet/minecraft/world/entity/monster/AbstractSkeleton;m_7932_(Lnet/minecraft/world/item/ItemStack;F)Lnet/minecraft/world/entity/projectile/AbstractArrow;",
