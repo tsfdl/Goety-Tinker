@@ -6,7 +6,10 @@ import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.item.BucketItem;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import slimeknights.mantle.registration.RegistrationHelper;
 import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import java.util.function.Supplier;
@@ -40,6 +43,22 @@ final class ModFluids {
         molten("magic_emerald", MapColor.EMERALD, 9, 1234, true);
         molten("soul_emerald", MapColor.EMERALD, 9, 1234, true);
         cold("unholy_blood", MapColor.COLOR_RED);
+        // 只让放置的源和流动方块发光；桶的附魔闪光与环境亮度无关。
+        FLUIDS.register("pure_unholy_blood").type(coldProperties("pure_unholy_blood"))
+                .block(MapColor.COLOR_RED, 8)
+                .bucket(fluid -> new BucketItem(fluid, RegistrationHelper.BUCKET_PROPS) {
+                    @Override
+                    public boolean isFoil(ItemStack stack) {
+                        return true;
+                    }
+
+                    // Forge 只为精确的 BucketItem 自动提供容器能力，闪光桶子类需自行接回。
+                    @Override
+                    public net.minecraftforge.common.capabilities.ICapabilityProvider initCapabilities(
+                            ItemStack stack, net.minecraft.nbt.CompoundTag nbt) {
+                        return new net.minecraftforge.fluids.capability.wrappers.FluidBucketWrapper(stack);
+                    }
+                }).commonTag().flowing();
         cold("undeath_potion", MapColor.COLOR_BLACK);
         slime("crypt_slime", MapColor.COLOR_LIGHT_GRAY);
         slime("wither_slime", MapColor.COLOR_BLACK);
@@ -89,8 +108,12 @@ final class ModFluids {
     }
 
     private static void cold(String id, MapColor mapColor) {
-        add(id, waterSounds(id).density(1100).viscosity(3000).temperature(300)
-                .canExtinguish(false).canSwim(true).canDrown(true).pathType(BlockPathTypes.WATER), mapColor, 0).flowing();
+        add(id, coldProperties(id), mapColor, 0).flowing();
+    }
+
+    private static FluidType.Properties coldProperties(String id) {
+        return waterSounds(id).density(1100).viscosity(3000).temperature(300)
+                .canExtinguish(false).canSwim(true).canDrown(true).pathType(BlockPathTypes.WATER);
     }
 
     private static void slime(String id, MapColor mapColor) {

@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "#goety_tinker:unholy_blood"
+    "#goety_tinker:unholy_blood",
+    "#goety_tinker:pure_unholy_blood"
   ]
 }
