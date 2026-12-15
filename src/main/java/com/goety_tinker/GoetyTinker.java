@@ -45,6 +45,9 @@ public final class GoetyTinker {
         StaffMaterials.register(bus);
         StaffInteractionNetwork.register();
         ModEffects.EFFECTS.register(bus);
+        ModResistances.register(bus);
+        CryptCompat.register();
+        SpellWard.register();
         ModFluids.register(bus);
         bus.addListener(HeartOfNightFluidEffect::register);
         StaffCoreRituals.register(bus);

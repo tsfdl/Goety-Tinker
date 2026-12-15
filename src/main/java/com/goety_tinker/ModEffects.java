@@ -19,6 +19,7 @@ import net.minecraftforge.registries.RegistryObject;
 public final class ModEffects {
     static final DeferredRegister<MobEffect> EFFECTS = DeferredRegister.create(ForgeRegistries.MOB_EFFECTS, GoetyTinker.ID);
     public static final RegistryObject<MobEffect> SUNLIGHT_REFUSAL = beneficial("sunlight_refusal");
+    static final RegistryObject<MobEffect> SPELL_WARD = beneficial("spell_ward");
     static final RegistryObject<MobEffect> SOUL_GATHERING = beneficial("soul_gathering");
     static final RegistryObject<MobEffect> MYSTIC_POWER = beneficial("mystic_power");
     static final RegistryObject<MobEffect> DIAMOND_HIDE = EFFECTS.register("diamond_hide", () ->

@@ -49,6 +49,7 @@ dependencies {
     implementation fg.deobf("maven.modrinth:rxIIYO6c:${tconstruct_version_id}")
     implementation fg.deobf("maven.modrinth:Cg6Uc79H:${mantle_version_id}")
     implementation fg.deobf("local.goety:goety:${goety_version}")
+    implementation fg.deobf("local.crypt:crypt_library:${crypt_library_version}")
     runtimeOnly fg.deobf("maven.modrinth:vvuO3ImH:${curios_version_id}")
     runtimeOnly fg.deobf("maven.modrinth:nU0bVIaL:${patchouli_version_id}")
     compileOnly "io.github.llamalad7:mixinextras-common:${mixinExtrasVersion}"
@@ -61,7 +62,8 @@ tasks.named('processResources', ProcessResources).configure {
         minecraft_version_range: minecraft_version_range, forge_version_range: forge_version_range,
         loader_version_range: loader_version_range, mod_id: mod_id, mod_name: mod_name,
         mod_license: mod_license, mod_version: mod_version, mod_authors: mod_authors,
-        mod_description: mod_description, goety_version: goety_version
+        mod_description: mod_description, goety_version: goety_version,
+        crypt_library_version: crypt_library_version
     ]
     inputs.properties metadata
     filteringCharset = 'UTF-8'

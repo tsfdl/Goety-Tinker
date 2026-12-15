@@ -5,6 +5,8 @@ Goety Tinker — 工程恢复
 用 Java 17 打开工程；Minecraft、Forge 和其余依赖版本见 gradle.properties。
 从 Goety 作者发布页取得 goety-2.5.61.1.jar，放进工程根目录的 libs/：
 https://www.curseforge.com/minecraft/mc-mods/goety/files/9943040
+将墓穴图书馆 1.0_5 完整发行包放在 libs/crypt_library-1.0_5.jar（含 MixinExtras）。
+https://github.com/tsfdl/Crypt-Library
 Goety 及其他第三方模组 JAR 不随仓库分发；Gradle Wrapper JAR 已包含。
 运行所用模型和贴图在 src/main/resources/；根 assets/ 的未公开 Blockbench 原件不在仓库内。
 

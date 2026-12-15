@@ -1,5 +1,13 @@
 {
  "itemGroup.goety_tinker": "厄法诡匠",
+ "attribute.name.goety_tinker.elemental_resistance": "元素抗性",
+ "attribute.name.goety_tinker.fire_resistance": "火焰抗性",
+ "attribute.name.goety_tinker.magic_fire_resistance": "魔法火焰抗性",
+ "attribute.name.goety_tinker.hellfire_resistance": "狱火抗性",
+ "attribute.name.goety_tinker.frost_resistance": "冰霜抗性",
+ "attribute.name.goety_tinker.shock_resistance": "雷电抗性",
+ "attribute.name.goety_tinker.water_resistance": "水系抗性",
+ "attribute.name.goety_tinker.soul_resistance": "灵魂抗性",
  "entity.goety_tinker.wither_wolf": "凋灵骷髅狼",
  "entity.goety_tinker.witherberus": "凋灵犬",
  "info.goety_tinker.witherberus.enhancement_1": "%s的灵魂得到了强化",

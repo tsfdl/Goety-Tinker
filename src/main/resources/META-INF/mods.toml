@@ -82,6 +82,13 @@ description='''${mod_description}'''
     ordering="AFTER"
     side="BOTH"
 
+[[dependencies.${mod_id}]]
+    modId="crypt_library"
+    mandatory=true
+    versionRange="[${crypt_library_version},)"
+    ordering="AFTER"
+    side="BOTH"
+
 # Goety (诡厄巫法) — 硬性前置
 [[dependencies.${mod_id}]]
     modId="goety"

@@ -1,5 +1,13 @@
 {
  "itemGroup.goety_tinker": "Goety Tinker",
+ "attribute.name.goety_tinker.elemental_resistance": "Elemental Resistance",
+ "attribute.name.goety_tinker.fire_resistance": "Fire Resistance",
+ "attribute.name.goety_tinker.magic_fire_resistance": "Magic Fire Resistance",
+ "attribute.name.goety_tinker.hellfire_resistance": "Hellfire Resistance",
+ "attribute.name.goety_tinker.frost_resistance": "Frost Resistance",
+ "attribute.name.goety_tinker.shock_resistance": "Shock Resistance",
+ "attribute.name.goety_tinker.water_resistance": "Water Resistance",
+ "attribute.name.goety_tinker.soul_resistance": "Soul Resistance",
  "entity.goety_tinker.wither_wolf": "Wither Skeleton Wolf",
  "entity.goety_tinker.witherberus": "Witherberus",
  "info.goety_tinker.witherberus.enhancement_1": "%s's soul has been strengthened",
