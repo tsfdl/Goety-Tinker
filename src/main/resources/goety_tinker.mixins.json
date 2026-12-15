@@ -39,6 +39,7 @@
     "SunkenLongbowMixin",
     "MobArrowFactoryMixin",
     "MobArrowLaunchMixin",
+    "ModifiableArrowItemDeathArrowMixin",
     "ModifiableArrowMobEffectsMixin",
     "ModifiableBowDeathShotMixin",
     "ModifiableCrossbowDeathShotMixin",
